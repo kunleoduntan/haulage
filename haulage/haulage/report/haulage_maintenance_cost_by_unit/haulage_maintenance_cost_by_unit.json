@@ -1,0 +1,31 @@
+{
+  "name": "Haulage Maintenance Cost by Unit",
+  "module": "Haulage",
+  "type": "summary",
+  "ref_doctype": "Fleet Maintenance Job",
+  "roles": [
+    "System Manager",
+    "Haulage Operations Manager",
+    "Haulage Maintenance Officer",
+    "Haulage Finance Officer",
+    "Haulage Auditor"
+  ],
+  "group_by": [
+    "fleet_unit"
+  ],
+  "measures": [
+    {
+      "fn": "sum",
+      "field": "total_cost",
+      "alias": "total",
+      "label": "Recorded Cost",
+      "where": [
+        [
+          "docstatus",
+          "=",
+          1
+        ]
+      ]
+    }
+  ]
+}

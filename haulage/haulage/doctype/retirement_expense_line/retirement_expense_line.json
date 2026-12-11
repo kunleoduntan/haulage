@@ -1,0 +1,58 @@
+{
+  "name": "Retirement Expense Line",
+  "module": "Haulage",
+  "istable": true,
+  "is_submittable": false,
+  "track_changes": false,
+  "fields": [
+    {
+      "fieldname": "expense_type",
+      "label": "Expense Type",
+      "fieldtype": "Select",
+      "required": true,
+      "in_list_view": true,
+      "options": [
+        "Fuel",
+        "Feeding",
+        "Tolls",
+        "Loading/Offloading",
+        "Accommodation",
+        "Police/Checkpoint",
+        "Miscellaneous",
+        "Other"
+      ]
+    },
+    {
+      "fieldname": "description",
+      "label": "Description",
+      "fieldtype": "Data",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "column_break_rel1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "amount",
+      "label": "Amount",
+      "fieldtype": "Currency",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "receipt_attachment",
+      "label": "Receipt",
+      "fieldtype": "Text",
+      "in_list_view": true,
+      "description": "Source evidence reference only."
+    },
+    {
+      "fieldname": "has_receipt",
+      "label": "Receipt Provided",
+      "fieldtype": "Check",
+      "default": "0"
+    }
+  ],
+  "permissions": []
+}

@@ -1,0 +1,103 @@
+{
+  "name": "Consignee",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": false,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "sb_main",
+      "label": "Consignee Details",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "consignee_name",
+      "label": "Consignee/Branch Name",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "customer",
+      "label": "Parent Client",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "description": "Source reference only (Customer)."
+    },
+    {
+      "fieldname": "contact_person",
+      "label": "Contact Person",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "phone",
+      "label": "Phone",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "column_break_main1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "address",
+      "label": "Delivery Address",
+      "fieldtype": "Text"
+    },
+    {
+      "fieldname": "city",
+      "label": "City",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "state",
+      "label": "State",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "geo_coordinates",
+      "label": "GPS Coordinates",
+      "fieldtype": "Data"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": false,
+      "cancel": false,
+      "report": true,
+      "export": true,
+      "print": true,
+      "import": true
+    },
+    {
+      "role": "Haulage Operations Manager",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Dispatcher",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true
+    }
+  ],
+  "autoname": "field:consignee_name",
+  "title_field": "consignee_name"
+}

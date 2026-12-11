@@ -1,0 +1,57 @@
+{
+  "name": "Surcharge Line",
+  "module": "Haulage",
+  "istable": true,
+  "is_submittable": false,
+  "track_changes": false,
+  "fields": [
+    {
+      "fieldname": "surcharge_type",
+      "label": "Surcharge Type",
+      "fieldtype": "Select",
+      "required": true,
+      "in_list_view": true,
+      "options": [
+        "Distance Surcharge",
+        "Fuel-Price Index Surcharge",
+        "Waiting/Demurrage Surcharge",
+        "Escort Surcharge",
+        "Off-route/Detour Surcharge",
+        "Other"
+      ]
+    },
+    {
+      "fieldname": "basis",
+      "label": "Calculation Basis",
+      "fieldtype": "Data",
+      "description": "e.g. 'km beyond 500', 'waiting hrs beyond 4'",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "column_break_sl1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "amount",
+      "label": "Amount",
+      "fieldtype": "Currency",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "auto_calculated",
+      "label": "Auto-Calculated",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "approved",
+      "label": "Approved",
+      "fieldtype": "Check",
+      "in_list_view": true,
+      "default": "0"
+    }
+  ],
+  "permissions": []
+}

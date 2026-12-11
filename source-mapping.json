@@ -1,0 +1,307 @@
+{
+  "renamed_doctypes": {
+    "Trip": "Dispatch Trip",
+    "Depot": "Transport Depot",
+    "Maintenance Work Order": "Fleet Maintenance Job",
+    "Haulage Settings": "Fleet Operations Settings"
+  },
+  "external_and_evidence_references": [
+    {
+      "doctype": "Client Deduction Line",
+      "field": "reference_doctype",
+      "original_type": "Link",
+      "original_target": "DocType"
+    },
+    {
+      "doctype": "Client Deduction Line",
+      "field": "reference_name",
+      "original_type": "Dynamic Link",
+      "original_target": "reference_doctype"
+    },
+    {
+      "doctype": "Client Payment Advice",
+      "field": "customer",
+      "original_type": "Link",
+      "original_target": "Customer"
+    },
+    {
+      "doctype": "Client Payment Advice",
+      "field": "sales_invoice",
+      "original_type": "Link",
+      "original_target": "Sales Invoice"
+    },
+    {
+      "doctype": "Client Payment Advice",
+      "field": "payment_entry",
+      "original_type": "Link",
+      "original_target": "Payment Entry"
+    },
+    {
+      "doctype": "Consignee",
+      "field": "customer",
+      "original_type": "Link",
+      "original_target": "Customer"
+    },
+    {
+      "doctype": "Damage Claim",
+      "field": "customer",
+      "original_type": "Link",
+      "original_target": "Customer"
+    },
+    {
+      "doctype": "Damage Claim",
+      "field": "evidence_photos",
+      "original_type": "Attach",
+      "original_target": null
+    },
+    {
+      "doctype": "Damage Claim",
+      "field": "reported_by",
+      "original_type": "Link",
+      "original_target": "User"
+    },
+    {
+      "doctype": "Damage Claim",
+      "field": "approved_by",
+      "original_type": "Link",
+      "original_target": "User"
+    },
+    {
+      "doctype": "Transport Depot",
+      "field": "customer",
+      "original_type": "Link",
+      "original_target": "Customer"
+    },
+    {
+      "doctype": "Fleet Financing Facility",
+      "field": "lender",
+      "original_type": "Link",
+      "original_target": "Supplier"
+    },
+    {
+      "doctype": "Fleet Ledger Entry",
+      "field": "reference_doctype",
+      "original_type": "Link",
+      "original_target": "DocType"
+    },
+    {
+      "doctype": "Fleet Ledger Entry",
+      "field": "reference_name",
+      "original_type": "Dynamic Link",
+      "original_target": "reference_doctype"
+    },
+    {
+      "doctype": "Fleet Ledger Entry",
+      "field": "customer",
+      "original_type": "Link",
+      "original_target": "Customer"
+    },
+    {
+      "doctype": "Fleet Ledger Entry",
+      "field": "payment_entry",
+      "original_type": "Link",
+      "original_target": "Payment Entry"
+    },
+    {
+      "doctype": "Fleet Ledger Entry",
+      "field": "journal_entry",
+      "original_type": "Link",
+      "original_target": "Journal Entry"
+    },
+    {
+      "doctype": "Fleet Payment Voucher",
+      "field": "party",
+      "original_type": "Dynamic Link",
+      "original_target": "party_type"
+    },
+    {
+      "doctype": "Fleet Payment Voucher",
+      "field": "mode_of_payment",
+      "original_type": "Link",
+      "original_target": "Mode of Payment"
+    },
+    {
+      "doctype": "Fleet Payment Voucher",
+      "field": "bank_account",
+      "original_type": "Link",
+      "original_target": "Account"
+    },
+    {
+      "doctype": "Fleet Payment Voucher",
+      "field": "payment_entry",
+      "original_type": "Link",
+      "original_target": "Payment Entry"
+    },
+    {
+      "doctype": "Fleet Service Agreement",
+      "field": "customer",
+      "original_type": "Link",
+      "original_target": "Customer"
+    },
+    {
+      "doctype": "Fleet Unit",
+      "field": "assigned_customer",
+      "original_type": "Link",
+      "original_target": "Customer"
+    },
+    {
+      "doctype": "Fleet Unit",
+      "field": "vehicle_owner",
+      "original_type": "Link",
+      "original_target": "Supplier"
+    },
+    {
+      "doctype": "Fleet Unit",
+      "field": "insurance_provider",
+      "original_type": "Link",
+      "original_target": "Supplier"
+    },
+    {
+      "doctype": "Freight Order",
+      "field": "customer",
+      "original_type": "Link",
+      "original_target": "Customer"
+    },
+    {
+      "doctype": "Freight Order",
+      "field": "cargo_uom",
+      "original_type": "Link",
+      "original_target": "UOM"
+    },
+    {
+      "doctype": "Fuel Issue",
+      "field": "fuel_vendor",
+      "original_type": "Link",
+      "original_target": "Supplier"
+    },
+    {
+      "doctype": "GPS Alert",
+      "field": "acknowledged_by",
+      "original_type": "Link",
+      "original_target": "User"
+    },
+    {
+      "doctype": "Fleet Operations Settings",
+      "field": "default_income_account",
+      "original_type": "Link",
+      "original_target": "Account"
+    },
+    {
+      "doctype": "Fleet Operations Settings",
+      "field": "default_payment_account",
+      "original_type": "Link",
+      "original_target": "Account"
+    },
+    {
+      "doctype": "Loan Repayment Schedule",
+      "field": "payment_entry",
+      "original_type": "Link",
+      "original_target": "Payment Entry"
+    },
+    {
+      "doctype": "Fleet Maintenance Job",
+      "field": "vendor",
+      "original_type": "Link",
+      "original_target": "Supplier"
+    },
+    {
+      "doctype": "Fleet Maintenance Job",
+      "field": "warehouse",
+      "original_type": "Link",
+      "original_target": "Warehouse"
+    },
+    {
+      "doctype": "Fleet Maintenance Job",
+      "field": "stock_entry",
+      "original_type": "Link",
+      "original_target": "Stock Entry"
+    },
+    {
+      "doctype": "Parts Used Line",
+      "field": "item",
+      "original_type": "Link",
+      "original_target": "Item"
+    },
+    {
+      "doctype": "Personnel",
+      "field": "employee",
+      "original_type": "Link",
+      "original_target": "Employee"
+    },
+    {
+      "doctype": "Personnel",
+      "field": "supplier",
+      "original_type": "Link",
+      "original_target": "Supplier"
+    },
+    {
+      "doctype": "Personnel Advance Retirement",
+      "field": "settlement_payment_entry",
+      "original_type": "Link",
+      "original_target": "Payment Entry"
+    },
+    {
+      "doctype": "Rate Card",
+      "field": "customer",
+      "original_type": "Link",
+      "original_target": "Customer"
+    },
+    {
+      "doctype": "Retirement Expense Line",
+      "field": "receipt_attachment",
+      "original_type": "Attach",
+      "original_target": null
+    },
+    {
+      "doctype": "Dispatch Trip",
+      "field": "customer",
+      "original_type": "Link",
+      "original_target": "Customer"
+    },
+    {
+      "doctype": "Dispatch Trip",
+      "field": "dispatcher",
+      "original_type": "Link",
+      "original_target": "User"
+    },
+    {
+      "doctype": "Dispatch Trip",
+      "field": "weighbridge_ticket_attachment",
+      "original_type": "Attach",
+      "original_target": null
+    },
+    {
+      "doctype": "Dispatch Trip",
+      "field": "epod_photo",
+      "original_type": "Attach Image",
+      "original_target": null
+    },
+    {
+      "doctype": "Dispatch Trip",
+      "field": "consignee_signature",
+      "original_type": "Signature",
+      "original_target": null
+    },
+    {
+      "doctype": "Tyre",
+      "field": "vendor",
+      "original_type": "Link",
+      "original_target": "Supplier"
+    }
+  ],
+  "non_posting_financial_registers": [
+    "Client Payment Advice",
+    "Fleet Financing Facility",
+    "Fleet Ledger Entry",
+    "Fleet Payment Voucher",
+    "Personnel Advance",
+    "Personnel Advance Retirement"
+  ],
+  "a1_a2_doctype_upgrades": {
+    "Haulage Trip": "Dispatch Trip",
+    "Haulage Depot": "Transport Depot",
+    "Haulage Maintenance Work Order": "Fleet Maintenance Job",
+    "Haulage Monthly Billing Review": "Monthly Billing Review",
+    "Haulage Settings": "Fleet Operations Settings"
+  }
+}

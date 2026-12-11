@@ -1,0 +1,242 @@
+{
+  "name": "Fleet Payment Voucher",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": false,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "tab_payment",
+      "label": "Payment",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_mode",
+      "label": "What is this payment for?",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "settle_existing",
+      "label": "Settling an Existing Fleet Ledger Entry?",
+      "fieldtype": "Check",
+      "description": "Check this if paying off an accrual already posted by Fuel Issue, Maintenance Work Order, or a Loan Repayment period. Leave unchecked for a brand-new direct payment (creates fresh Fleet Ledger accrual(s) automatically — no separate step needed).",
+      "default": "0",
+      "hidden": true,
+      "required": false,
+      "read_only": true
+    },
+    {
+      "fieldname": "is_multi_line",
+      "label": "Multi-Line (Peachtree-style)",
+      "fieldtype": "Check",
+      "description": "One payment split across multiple Fleet Units and/or expense types — e.g. ₦100k covering oil, license, and fuel across two trucks in one voucher. One Payment Entry, one Fleet Ledger Entry per line.",
+      "depends_on": "eval:!doc.settle_existing",
+      "default": "0"
+    },
+    {
+      "fieldname": "posting_date",
+      "label": "Posting Date",
+      "fieldtype": "Date",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "column_break_mode1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "payment_purpose",
+      "label": "Payment Purpose",
+      "fieldtype": "Select",
+      "description": "Determines the Fleet Ledger transaction type when creating a new accrual. Not needed when settling an existing entry or using Multi-Line.",
+      "depends_on": "eval:!doc.settle_existing && !doc.is_multi_line",
+      "mandatory_depends_on": "eval:!doc.settle_existing && !doc.is_multi_line",
+      "in_list_view": true,
+      "options": [
+        "Fuel",
+        "Maintenance",
+        "Oil/Lubricants",
+        "Tyres",
+        "License/Compliance Renewal",
+        "Driver Salary/Allowance",
+        "Toll",
+        "Insurance",
+        "Other"
+      ]
+    },
+    {
+      "fieldname": "fleet_unit",
+      "label": "Fleet Unit",
+      "fieldtype": "Link",
+      "description": "Required for a single new direct payment. Leave blank for Multi-Line (each line has its own) or when settling existing entries that may span multiple units.",
+      "depends_on": "eval:!doc.settle_existing && !doc.is_multi_line",
+      "mandatory_depends_on": "eval:!doc.settle_existing && !doc.is_multi_line",
+      "in_list_view": true,
+      "options": "Fleet Unit"
+    },
+    {
+      "fieldname": "sb_expense_lines",
+      "label": "Expense Lines",
+      "fieldtype": "Section Break",
+      "depends_on": "eval:doc.is_multi_line && !doc.settle_existing"
+    },
+    {
+      "fieldname": "expense_lines",
+      "label": "Expense Lines",
+      "fieldtype": "Table",
+      "options": "Fleet Expense Line"
+    },
+    {
+      "fieldname": "sb_settle",
+      "label": "Existing Fleet Ledger Entries to Settle",
+      "fieldtype": "Section Break",
+      "depends_on": "eval:doc.settle_existing"
+    },
+    {
+      "fieldname": "settled_entries",
+      "label": "Settled Entries",
+      "fieldtype": "Table",
+      "options": "Settled Ledger Entry",
+      "hidden": true,
+      "required": false,
+      "read_only": true
+    },
+    {
+      "fieldname": "sb_party",
+      "label": "Pay To",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "party_type",
+      "label": "Party Type",
+      "fieldtype": "Select",
+      "description": "Use Employee for reimbursing an employed driver/technician directly; use Supplier for vendors, lenders, and contracted (owner-operator) personnel — consistent with how Personnel.engagement_type resolves elsewhere in Haulage.",
+      "required": true,
+      "in_list_view": true,
+      "options": [
+        "Supplier",
+        "Employee"
+      ]
+    },
+    {
+      "fieldname": "party",
+      "label": "Party",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true,
+      "description": "Source reference only (party_type)."
+    },
+    {
+      "fieldname": "column_break_party1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "amount",
+      "label": "Amount",
+      "fieldtype": "Currency",
+      "description": "Auto-computed as the sum of Settled Entries or Expense Lines; enter manually only for a single new direct payment.",
+      "read_only_depends_on": "eval:doc.settle_existing || doc.is_multi_line",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "sb_bank",
+      "label": "Bank & Reference",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "mode_of_payment",
+      "label": "Mode of Payment",
+      "fieldtype": "Data",
+      "description": "Source reference only (Mode of Payment)."
+    },
+    {
+      "fieldname": "bank_account",
+      "label": "Pay From Account",
+      "fieldtype": "Data",
+      "description": "Source reference only (Account).",
+      "hidden": true,
+      "required": false,
+      "read_only": true
+    },
+    {
+      "fieldname": "column_break_bank1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "reference_no",
+      "label": "Reference No",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "remarks",
+      "label": "Remarks",
+      "fieldtype": "Text"
+    },
+    {
+      "fieldname": "tab_result",
+      "label": "Result",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_result",
+      "label": "Posted Documents",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "fleet_ledger_entry",
+      "label": "Fleet Ledger Entry Created",
+      "fieldtype": "Link",
+      "description": "Only set when this voucher created a NEW accrual (settle_existing was unchecked)",
+      "read_only": true,
+      "options": "Fleet Ledger Entry",
+      "hidden": true,
+      "required": false
+    },
+    {
+      "fieldname": "column_break_result1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "payment_entry",
+      "label": "Payment Entry",
+      "fieldtype": "Data",
+      "read_only": true,
+      "description": "Source reference only (Payment Entry).",
+      "hidden": true,
+      "required": false
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": false,
+      "cancel": false,
+      "report": true,
+      "export": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Finance Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true
+    }
+  ],
+  "autoname": "series:FPV-.YYYY.-.#####"
+}

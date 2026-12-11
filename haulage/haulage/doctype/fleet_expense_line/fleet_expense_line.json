@@ -1,0 +1,56 @@
+{
+  "name": "Fleet Expense Line",
+  "module": "Haulage",
+  "istable": true,
+  "is_submittable": false,
+  "track_changes": false,
+  "fields": [
+    {
+      "fieldname": "fleet_unit",
+      "label": "Fleet Unit",
+      "fieldtype": "Link",
+      "required": true,
+      "in_list_view": true,
+      "options": "Fleet Unit"
+    },
+    {
+      "fieldname": "payment_purpose",
+      "label": "Expense Type",
+      "fieldtype": "Select",
+      "required": true,
+      "in_list_view": true,
+      "options": [
+        "Fuel",
+        "Maintenance",
+        "Oil/Lubricants",
+        "Tyres",
+        "License/Compliance Renewal",
+        "Driver Salary/Allowance",
+        "Toll",
+        "Insurance",
+        "Other"
+      ]
+    },
+    {
+      "fieldname": "amount",
+      "label": "Amount",
+      "fieldtype": "Currency",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "remarks",
+      "label": "Remarks",
+      "fieldtype": "Data",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "fleet_ledger_entry",
+      "label": "Fleet Ledger Entry",
+      "fieldtype": "Link",
+      "read_only": true,
+      "options": "Fleet Ledger Entry"
+    }
+  ],
+  "permissions": []
+}

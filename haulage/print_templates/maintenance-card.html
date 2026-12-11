@@ -1,0 +1,30 @@
+<article class="hp">
+<header><p class="eyebrow">Haulage</p><h1>Maintenance Job Card</h1><p class="muted">{{ doc.name }}</p></header>
+{% if doc.docstatus == 2 %}<p class="status">Cancelled</p>{% elif doc.docstatus == 0 %}<p class="status">Draft</p>{% endif %}
+<table class="vp-head"><tbody>
+<tr><th>Job</th><td>{{ doc.title }}</td></tr>
+<tr><th>Fleet unit</th><td>{{ doc.fleet_unit }}</td></tr>
+<tr><th>Work type</th><td>{{ doc.work_type }}</td></tr>
+<tr><th>Job status</th><td>{{ doc.status }}</td></tr>
+<tr><th>Technician</th><td>{{ doc.technician }}</td></tr>
+<tr><th>Reported date</th><td>{{ doc.reported_date }}</td></tr>
+<tr><th>Start date</th><td>{{ doc.start_date }}</td></tr>
+<tr><th>Completion date</th><td>{{ doc.completion_date }}</td></tr>
+</tbody></table>
+{% if doc.parts_used %}
+<h2>Parts used</h2>
+<table><thead><tr><th>Part</th><th>Quantity</th><th>Unit cost</th><th>Total</th></tr></thead>
+<tbody>
+{% for row in doc.parts_used %}
+<tr><td>{{ row.item_name }}</td><td>{{ row.quantity }}</td><td>{{ row.unit_cost }}</td><td>{{ row.total_cost }}</td></tr>
+{% endfor %}
+</tbody></table>
+{% endif %}
+<h2>Cost summary</h2>
+<table class="vp-head"><tbody>
+<tr><th>Parts</th><td>{{ doc.parts_cost }}</td></tr>
+<tr><th>Labour</th><td>{{ doc.labour_cost }}</td></tr>
+<tr><th>Recorded total</th><td>{{ doc.total_cost }}</td></tr>
+</tbody></table>
+{% if doc.approval_signatures %}<h2>Approval trail</h2><p>{{ doc.approval_signatures }}</p>{% endif %}
+</article>

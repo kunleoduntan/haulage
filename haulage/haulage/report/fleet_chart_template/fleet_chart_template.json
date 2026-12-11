@@ -1,0 +1,9 @@
+{
+  "name": "Fleet Chart Template",
+  "module": "Haulage",
+  "type": "script",
+  "ref_doctype": "Fleet Operations Settings",
+  "roles": [
+    "System Manager"
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "name": "Personnel Advance",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": false,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "sb_advance",
+      "label": "Advance Details",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "personnel",
+      "label": "Personnel",
+      "fieldtype": "Link",
+      "required": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "options": "Personnel"
+    },
+    {
+      "fieldname": "trip",
+      "label": "Trip",
+      "fieldtype": "Link",
+      "in_list_view": true,
+      "options": "Dispatch Trip"
+    },
+    {
+      "fieldname": "fleet_unit",
+      "label": "Fleet Unit",
+      "fieldtype": "Link",
+      "options": "Fleet Unit",
+      "fetch_from": "trip.fleet_unit"
+    },
+    {
+      "fieldname": "column_break_advance1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "advance_date",
+      "label": "Advance Date",
+      "fieldtype": "Date",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "amount",
+      "label": "Amount",
+      "fieldtype": "Currency",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "purpose",
+      "label": "Purpose",
+      "fieldtype": "Text"
+    },
+    {
+      "fieldname": "sb_status",
+      "label": "Retirement Status",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "read_only": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "default": "Pending Retirement",
+      "options": [
+        "Pending Retirement",
+        "Partially Retired",
+        "Fully Retired",
+        "Overdue"
+      ],
+      "hidden": true,
+      "required": false
+    },
+    {
+      "fieldname": "expected_retirement_date",
+      "label": "Expected Retirement Date",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "column_break_status1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "retired_amount",
+      "label": "Retired Amount",
+      "fieldtype": "Currency",
+      "read_only": true,
+      "hidden": true,
+      "required": false
+    },
+    {
+      "fieldname": "outstanding_amount",
+      "label": "Outstanding (Unretired) Amount",
+      "fieldtype": "Currency",
+      "read_only": true,
+      "hidden": true,
+      "required": false
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": false,
+      "cancel": false,
+      "report": true,
+      "export": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Finance Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true
+    }
+  ],
+  "autoname": "series:PADV-.YYYY.-.#####"
+}

@@ -1,0 +1,238 @@
+{
+  "name": "Freight Order",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": false,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "tab_order",
+      "label": "Order",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_client",
+      "label": "Client & Contract",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "customer",
+      "label": "Client",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "description": "Source reference only (Customer)."
+    },
+    {
+      "fieldname": "haulage_contract",
+      "label": "Contract",
+      "fieldtype": "Link",
+      "in_list_view": true,
+      "options": "Fleet Service Agreement"
+    },
+    {
+      "fieldname": "column_break_client1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "order_date",
+      "label": "Order Date",
+      "fieldtype": "Date",
+      "required": true
+    },
+    {
+      "fieldname": "required_date",
+      "label": "Required Date",
+      "fieldtype": "Date",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "default": "Draft",
+      "options": [
+        "Draft",
+        "Confirmed",
+        "Assigned to Trip",
+        "In Progress",
+        "Delivered",
+        "Closed",
+        "Cancelled"
+      ]
+    },
+    {
+      "fieldname": "sb_pickup",
+      "label": "Pickup & Cargo",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "pickup_point",
+      "label": "Pickup Point",
+      "fieldtype": "Data",
+      "required": true
+    },
+    {
+      "fieldname": "pickup_depot",
+      "label": "Pickup Depot/Yard",
+      "fieldtype": "Link",
+      "options": "Transport Depot"
+    },
+    {
+      "fieldname": "column_break_pickup1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "cargo_type",
+      "label": "Cargo/Load Type",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "cargo_quantity",
+      "label": "Total Cargo Quantity",
+      "fieldtype": "Float",
+      "required": true
+    },
+    {
+      "fieldname": "cargo_uom",
+      "label": "UOM",
+      "fieldtype": "Data",
+      "description": "Source reference only (UOM)."
+    },
+    {
+      "fieldname": "sb_dropoffs",
+      "label": "Drop Points (Multi-Drop Supported)",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "drop_points",
+      "label": "Drop Points",
+      "fieldtype": "Table",
+      "options": "Order Drop Point"
+    },
+    {
+      "fieldname": "sb_consolidation",
+      "label": "Consolidation & Backhaul",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "consolidatable",
+      "label": "Available for Load Consolidation",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "backhaul_candidate",
+      "label": "Flag as Backhaul Candidate",
+      "fieldtype": "Check",
+      "description": "Surfaces this order in the Empty-Leg/Backhaul matching dashboard",
+      "default": "0"
+    },
+    {
+      "fieldname": "column_break_consol1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "preferred_route",
+      "label": "Preferred Route",
+      "fieldtype": "Link",
+      "options": "Route"
+    },
+    {
+      "fieldname": "assigned_trip",
+      "label": "Assigned Trip",
+      "fieldtype": "Link",
+      "read_only": true,
+      "options": "Dispatch Trip"
+    },
+    {
+      "fieldname": "tab_billing",
+      "label": "Billing",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_billing_order",
+      "label": "Billing Override",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "billing_model",
+      "label": "Billing Model",
+      "fieldtype": "Link",
+      "description": "Defaults from Contract, editable per Order/Trip",
+      "options": "Billing Model",
+      "fetch_from": "haulage_contract.default_billing_model"
+    },
+    {
+      "fieldname": "column_break_billing_order1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "estimated_revenue",
+      "label": "Estimated Revenue",
+      "fieldtype": "Currency",
+      "read_only": true
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": false,
+      "cancel": false,
+      "report": true,
+      "export": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Operations Manager",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Dispatcher",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Commercial Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Commercial Manager",
+      "read": true,
+      "report": true,
+      "export": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true,
+      "print": true
+    }
+  ],
+  "autoname": "series:FRTO-.YYYY.-.#####"
+}

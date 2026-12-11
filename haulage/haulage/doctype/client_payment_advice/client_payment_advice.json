@@ -1,0 +1,182 @@
+{
+  "name": "Client Payment Advice",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": false,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "tab_advice",
+      "label": "Payment Advice",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_period",
+      "label": "Client & Period",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "customer",
+      "label": "Client",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "description": "Source reference only (Customer)."
+    },
+    {
+      "fieldname": "haulage_contract",
+      "label": "Contract",
+      "fieldtype": "Link",
+      "in_list_view": true,
+      "options": "Fleet Service Agreement"
+    },
+    {
+      "fieldname": "column_break_period1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "period_from",
+      "label": "Period From",
+      "fieldtype": "Date",
+      "required": true
+    },
+    {
+      "fieldname": "period_to",
+      "label": "Period To",
+      "fieldtype": "Date",
+      "required": true
+    },
+    {
+      "fieldname": "sales_invoice",
+      "label": "Linked Sales Invoice",
+      "fieldtype": "Data",
+      "description": "Source reference only (Sales Invoice)."
+    },
+    {
+      "fieldname": "sb_reconciliation",
+      "label": "Reconciliation",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "gross_amount_invoiced",
+      "label": "Gross Amount Invoiced",
+      "fieldtype": "Currency",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "deduction_lines",
+      "label": "Deduction Lines",
+      "fieldtype": "Table",
+      "options": "Client Deduction Line"
+    },
+    {
+      "fieldname": "total_deductions",
+      "label": "Total Deductions",
+      "fieldtype": "Currency",
+      "read_only": true
+    },
+    {
+      "fieldname": "column_break_recon1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "surcharge_lines",
+      "label": "Surcharge Lines (if not already invoiced)",
+      "fieldtype": "Table",
+      "options": "Surcharge Line"
+    },
+    {
+      "fieldname": "total_surcharges",
+      "label": "Total Surcharges",
+      "fieldtype": "Currency",
+      "read_only": true
+    },
+    {
+      "fieldname": "net_amount_expected",
+      "label": "Net Amount Expected",
+      "fieldtype": "Currency",
+      "read_only": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "sb_actual",
+      "label": "Actual Receipt",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "actual_amount_received",
+      "label": "Actual Amount Received",
+      "fieldtype": "Currency"
+    },
+    {
+      "fieldname": "payment_entry",
+      "label": "Payment Entry",
+      "fieldtype": "Data",
+      "description": "Source reference only (Payment Entry)."
+    },
+    {
+      "fieldname": "column_break_actual1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "variance_amount",
+      "label": "Variance",
+      "fieldtype": "Currency",
+      "read_only": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "variance_status",
+      "label": "Variance Status",
+      "fieldtype": "Select",
+      "read_only": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "options": [
+        "Matched",
+        "Under-Received (Investigate)",
+        "Over-Received (Investigate)"
+      ]
+    },
+    {
+      "fieldname": "tab_dashboard",
+      "label": "Analytics Dashboard",
+      "fieldtype": "Tab Break"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": false,
+      "cancel": false,
+      "report": true,
+      "export": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Finance Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true,
+      "print": true
+    }
+  ],
+  "autoname": "series:CPA-.YYYY.-.#####"
+}

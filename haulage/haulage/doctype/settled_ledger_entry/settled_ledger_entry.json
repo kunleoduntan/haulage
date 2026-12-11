@@ -1,0 +1,51 @@
+{
+  "name": "Settled Ledger Entry",
+  "module": "Haulage",
+  "istable": true,
+  "is_submittable": false,
+  "track_changes": false,
+  "fields": [
+    {
+      "fieldname": "fleet_ledger_entry",
+      "label": "Fleet Ledger Entry",
+      "fieldtype": "Link",
+      "required": true,
+      "in_list_view": true,
+      "options": "Fleet Ledger Entry"
+    },
+    {
+      "fieldname": "fleet_unit",
+      "label": "Fleet Unit",
+      "fieldtype": "Link",
+      "read_only": true,
+      "in_list_view": true,
+      "options": "Fleet Unit",
+      "fetch_from": "fleet_ledger_entry.fleet_unit"
+    },
+    {
+      "fieldname": "transaction_type",
+      "label": "Transaction Type",
+      "fieldtype": "Data",
+      "read_only": true,
+      "in_list_view": true,
+      "fetch_from": "fleet_ledger_entry.transaction_type"
+    },
+    {
+      "fieldname": "amount",
+      "label": "Amount",
+      "fieldtype": "Currency",
+      "read_only": true,
+      "in_list_view": true,
+      "fetch_from": "fleet_ledger_entry.amount"
+    },
+    {
+      "fieldname": "created_by_this_voucher",
+      "label": "Created by This Voucher",
+      "fieldtype": "Check",
+      "description": "1 = this voucher created the accrual fresh (cancel reverses it entirely). 0 = this voucher only settled a pre-existing accrual created elsewhere (cancel just unmarks payment, doesn't touch the entry itself).",
+      "read_only": true,
+      "default": "0"
+    }
+  ],
+  "permissions": []
+}

@@ -1,0 +1,23 @@
+<article class="hp">
+<header><p class="eyebrow">Haulage</p><h1>Freight Order Confirmation</h1><p class="muted">{{ doc.name }}</p></header>
+<table class="vp-head"><tbody>
+<tr><th>Customer</th><td>{{ doc.customer }}</td></tr>
+<tr><th>Order date</th><td>{{ doc.order_date }}</td></tr>
+<tr><th>Required date</th><td>{{ doc.required_date }}</td></tr>
+<tr><th>Pickup point</th><td>{{ doc.pickup_point }}</td></tr>
+<tr><th>Cargo</th><td>{{ doc.cargo_type }}</td></tr>
+<tr><th>Quantity</th><td>{{ doc.cargo_quantity }}</td></tr>
+<tr><th>Unit of measure</th><td>{{ doc.cargo_uom }}</td></tr>
+<tr><th>Order status</th><td>{{ doc.status }}</td></tr>
+</tbody></table>
+{% if doc.drop_points %}
+<h2>Drop points</h2>
+<table><thead><tr><th>Stop</th><th>Consignee</th><th>Delivery address</th><th>Quantity</th><th>Expected arrival</th></tr></thead>
+<tbody>
+{% for row in doc.drop_points %}
+<tr><td>{{ row.sequence }}</td><td>{{ row.consignee }}</td><td>{{ row.delivery_address }}</td><td>{{ row.cargo_quantity }}</td><td>{{ row.expected_arrival }}</td></tr>
+{% endfor %}
+</tbody></table>
+{% endif %}
+{% if doc.approval_signatures %}<h2>Approval trail</h2><p>{{ doc.approval_signatures }}</p>{% endif %}
+</article>

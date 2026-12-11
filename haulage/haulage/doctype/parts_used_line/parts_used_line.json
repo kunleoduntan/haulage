@@ -1,0 +1,51 @@
+{
+  "name": "Parts Used Line",
+  "module": "Haulage",
+  "istable": true,
+  "is_submittable": false,
+  "track_changes": false,
+  "fields": [
+    {
+      "fieldname": "item",
+      "label": "Item",
+      "fieldtype": "Data",
+      "description": "Source reference only (Item).",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "item_name",
+      "label": "Description",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "column_break_pul1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "quantity",
+      "label": "Quantity",
+      "fieldtype": "Float",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "unit_cost",
+      "label": "Unit Cost",
+      "fieldtype": "Currency",
+      "description": "Fetched from Item's Valuation Rate when linked; enter manually for a one-off part",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "total_cost",
+      "label": "Total Cost",
+      "fieldtype": "Currency",
+      "read_only": true,
+      "in_list_view": true
+    }
+  ],
+  "permissions": []
+}

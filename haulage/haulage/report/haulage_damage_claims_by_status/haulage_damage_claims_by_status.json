@@ -1,0 +1,29 @@
+{
+  "name": "Haulage Damage Claims by Status",
+  "module": "Haulage",
+  "type": "summary",
+  "ref_doctype": "Damage Claim",
+  "roles": [
+    "System Manager",
+    "Haulage Operations Manager",
+    "Haulage Compliance Officer",
+    "Haulage Auditor"
+  ],
+  "group_by": [
+    "status"
+  ],
+  "measures": [
+    {
+      "fn": "count",
+      "alias": "record_count",
+      "label": "Records",
+      "where": [
+        [
+          "docstatus",
+          "!=",
+          2
+        ]
+      ]
+    }
+  ]
+}

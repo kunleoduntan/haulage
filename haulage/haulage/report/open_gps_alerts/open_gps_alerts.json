@@ -1,0 +1,20 @@
+{
+  "name": "Open GPS Alerts",
+  "module": "Haulage",
+  "type": "script",
+  "ref_doctype": "GPS Alert",
+  "roles": [
+    "System Manager",
+    "Haulage Operations Manager",
+    "Haulage Telematics Officer",
+    "Haulage Compliance Officer",
+    "Haulage Auditor"
+  ],
+  "filters": [
+    {
+      "fieldname": "fleet_unit",
+      "fieldtype": "Link",
+      "options": "Fleet Unit"
+    }
+  ]
+}

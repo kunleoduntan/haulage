@@ -1,0 +1,46 @@
+{
+  "Trip Type": [
+    {
+      "trip_type_name": "Local Delivery",
+      "description": "Collection or delivery within a local operating area."
+    },
+    {
+      "trip_type_name": "Intercity Haul",
+      "description": "Road freight between cities or regional depots."
+    },
+    {
+      "trip_type_name": "Port Transfer",
+      "description": "Transfer between a port terminal, depot or customer location."
+    },
+    {
+      "trip_type_name": "Empty Return",
+      "description": "Return movement without revenue cargo."
+    },
+    {
+      "trip_type_name": "Depot Transfer",
+      "description": "Movement between operating depots."
+    }
+  ],
+  "Fleet Service Category": [
+    {
+      "category_name": "Preventive Service",
+      "description": "Planned servicing and routine maintenance."
+    },
+    {
+      "category_name": "Tyres and Wheels",
+      "description": "Tyre inspection, fitment and wheel work."
+    },
+    {
+      "category_name": "Brakes and Suspension",
+      "description": "Brake, steering and suspension servicing."
+    },
+    {
+      "category_name": "Powertrain",
+      "description": "Engine, transmission and driveline maintenance."
+    },
+    {
+      "category_name": "Electrical and Telematics",
+      "description": "Electrical inspections or device maintenance."
+    }
+  ]
+}

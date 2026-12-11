@@ -1,0 +1,34 @@
+{
+  "name": "Dispatch Performance",
+  "module": "Haulage",
+  "type": "script",
+  "ref_doctype": "Dispatch Trip",
+  "roles": [
+    "System Manager",
+    "Haulage Operations Manager",
+    "Haulage Dispatcher",
+    "Haulage Compliance Officer",
+    "Haulage Commercial Officer",
+    "Haulage Commercial Manager",
+    "Haulage Finance Officer",
+    "Haulage Executive Viewer",
+    "Haulage Auditor"
+  ],
+  "filters": [
+    {
+      "fieldname": "from_date",
+      "fieldtype": "Date",
+      "required": true
+    },
+    {
+      "fieldname": "to_date",
+      "fieldtype": "Date",
+      "required": true
+    },
+    {
+      "fieldname": "fleet_unit",
+      "fieldtype": "Link",
+      "options": "Fleet Unit"
+    }
+  ]
+}

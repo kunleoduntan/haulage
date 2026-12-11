@@ -1,0 +1,152 @@
+{
+  "name": "GPS Ping",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": false,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "fleet_unit",
+      "label": "Fleet Unit",
+      "fieldtype": "Link",
+      "required": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "options": "Fleet Unit"
+    },
+    {
+      "fieldname": "ping_timestamp",
+      "label": "Ping Timestamp",
+      "fieldtype": "Datetime",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "column_break_ping1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "latitude",
+      "label": "Latitude",
+      "fieldtype": "Float",
+      "required": true
+    },
+    {
+      "fieldname": "longitude",
+      "label": "Longitude",
+      "fieldtype": "Float",
+      "required": true
+    },
+    {
+      "fieldname": "speed_kmh",
+      "label": "Speed (km/h)",
+      "fieldtype": "Float",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "heading_degrees",
+      "label": "Heading (degrees)",
+      "fieldtype": "Float"
+    },
+    {
+      "fieldname": "ignition_status",
+      "label": "Ignition",
+      "fieldtype": "Select",
+      "in_list_view": true,
+      "options": [
+        "On",
+        "Off",
+        "Unknown"
+      ]
+    },
+    {
+      "fieldname": "fuel_level_pct",
+      "label": "Fuel Level %",
+      "fieldtype": "Float",
+      "description": "Only populated if the source device/provider reports CAN-bus fuel data"
+    },
+    {
+      "fieldname": "odometer_reading",
+      "label": "Odometer Reading (km)",
+      "fieldtype": "Float",
+      "description": "Only populated if the source device/provider reports it"
+    },
+    {
+      "fieldname": "source",
+      "label": "Source",
+      "fieldtype": "Select",
+      "in_standard_filter": true,
+      "default": "Telematics Provider",
+      "options": [
+        "Telematics Provider",
+        "Driver Mobile App",
+        "Manual"
+      ]
+    },
+    {
+      "fieldname": "raw_payload",
+      "label": "Raw Payload",
+      "fieldtype": "Text",
+      "description": "Original payload as received, kept for debugging when mapping a new provider's format"
+    },
+    {
+      "fieldname": "assessed_speed_limit",
+      "fieldtype": "Int",
+      "read_only": true,
+      "label": "Speed Limit Used"
+    },
+    {
+      "fieldname": "speed_assessment",
+      "fieldtype": "Select",
+      "read_only": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "options": [
+        "Unassessed",
+        "Within Limit",
+        "Overspeed"
+      ]
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": false,
+      "cancel": false,
+      "report": true,
+      "export": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Operations Manager",
+      "read": true,
+      "report": true,
+      "export": true
+    },
+    {
+      "role": "Haulage Telematics Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Compliance Officer",
+      "read": true,
+      "report": true,
+      "export": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true
+    }
+  ],
+  "autoname": "hash"
+}

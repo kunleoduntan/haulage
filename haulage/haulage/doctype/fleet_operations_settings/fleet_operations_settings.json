@@ -1,0 +1,142 @@
+{
+  "name": "Fleet Operations Settings",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": false,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "sb_operational",
+      "label": "Operational Defaults",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "current_fuel_price",
+      "label": "Current Reference Fuel Price (per litre)",
+      "fieldtype": "Currency",
+      "description": "Used by Rate Card fuel-index adjustment. Update manually or wire to an external feed."
+    },
+    {
+      "fieldname": "default_axle_load_limit_kg",
+      "label": "Default Axle Load Limit (kg)",
+      "fieldtype": "Float",
+      "description": "Fallback compliance threshold used by Trip.check_axle_compliance() when a unit-specific limit isn't configured"
+    },
+    {
+      "fieldname": "column_break_op1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "insurance_escalation_threshold",
+      "label": "Damage Claim Insurance Escalation Threshold",
+      "fieldtype": "Currency",
+      "description": "Approved Damage Claims at or above this value are auto-flagged for insurance escalation"
+    },
+    {
+      "fieldname": "backhaul_matching_enabled",
+      "label": "Enable Backhaul Matching Suggestions",
+      "fieldtype": "Check",
+      "default": "1",
+      "hidden": true,
+      "required": false,
+      "read_only": true
+    },
+    {
+      "fieldname": "sb_billing",
+      "label": "Billing & Invoicing",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "monthly_billing_run_day",
+      "label": "Monthly Billing Run Day (day of month)",
+      "fieldtype": "Int",
+      "description": "Day of month the Monthly Fixed+Variable billing job runs for all active contracts",
+      "default": "1",
+      "hidden": true,
+      "required": false,
+      "read_only": true
+    },
+    {
+      "fieldname": "column_break_bill1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "default_income_account",
+      "label": "Default Income Account (Sales Invoice)",
+      "fieldtype": "Data",
+      "description": "Source reference only (Account).",
+      "hidden": true,
+      "required": false,
+      "read_only": true
+    },
+    {
+      "fieldname": "default_payment_account",
+      "label": "Default Payment Account (Fleet Payments)",
+      "fieldtype": "Data",
+      "description": "Source reference only (Account).",
+      "hidden": true,
+      "required": false,
+      "read_only": true
+    },
+    {
+      "fieldname": "sb_gps",
+      "label": "GPS / Telematics",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "column_break_gps1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "speed_limit_kmh",
+      "label": "Default Speed Limit (km/h)",
+      "fieldtype": "Int",
+      "description": "Company-level target used when assessing recorded GPS speed.",
+      "default": "100",
+      "hidden": false,
+      "required": false,
+      "read_only": false
+    },
+    {
+      "fieldname": "device_offline_threshold_minutes",
+      "label": "Device Offline Threshold (minutes)",
+      "fieldtype": "Int",
+      "description": "A unit with no ping in this window is flagged offline on the FleetHQ Live Map — this is checked on-demand when the map loads, not via a background job yet",
+      "default": "60",
+      "hidden": true,
+      "required": false,
+      "read_only": true
+    },
+    {
+      "fieldname": "auto_overspeed_alerts",
+      "label": "Generate Overspeed Alerts",
+      "fieldtype": "Check",
+      "default": 0,
+      "description": "Create an alert for each newly recorded ping assessed above the configured speed threshold."
+    },
+    {
+      "fieldname": "apply_fleet_chart",
+      "label": "Apply Fleet Chart Template on Save",
+      "fieldtype": "Check",
+      "default": 0,
+      "description": "Review Fleet Chart Template first. This adds missing accounts to the existing VeloraERP chart for this company."
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": false,
+      "cancel": false,
+      "report": true,
+      "export": true,
+      "print": true
+    }
+  ],
+  "autoname": "prompt"
+}

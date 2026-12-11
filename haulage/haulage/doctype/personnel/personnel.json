@@ -1,0 +1,220 @@
+{
+  "name": "Personnel",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": false,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "tab_identification",
+      "label": "Identification",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_basic",
+      "label": "Basic Info",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "personnel_name",
+      "label": "Full Name",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "personnel_type",
+      "label": "Personnel Type",
+      "fieldtype": "Select",
+      "required": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "options": [
+        "Driver",
+        "Co-Driver",
+        "Driver Assistant",
+        "Escort/Security",
+        "Transport Coordinator",
+        "Other"
+      ]
+    },
+    {
+      "fieldname": "phone",
+      "label": "Phone",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "column_break_basic1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "engagement_type",
+      "label": "Engagement Type",
+      "fieldtype": "Select",
+      "required": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "options": [
+        "Employed",
+        "Contracted/Owner-Operator"
+      ]
+    },
+    {
+      "fieldname": "employee",
+      "label": "Employee",
+      "fieldtype": "Data",
+      "depends_on": "eval:doc.engagement_type=='Employed'",
+      "description": "Source reference only (Employee)."
+    },
+    {
+      "fieldname": "supplier",
+      "label": "Supplier (Owner-Operator)",
+      "fieldtype": "Data",
+      "depends_on": "eval:doc.engagement_type=='Contracted/Owner-Operator'",
+      "description": "Source reference only (Supplier)."
+    },
+    {
+      "fieldname": "sb_license",
+      "label": "License & Documentation",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "license_number",
+      "label": "Driver's License Number",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "license_class",
+      "label": "License Class",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "license_expiry",
+      "label": "License Expiry",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "column_break_lic1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "medical_cert_expiry",
+      "label": "Medical Certificate Expiry",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "training_certifications",
+      "label": "Training Certifications",
+      "fieldtype": "Text"
+    },
+    {
+      "fieldname": "tab_performance",
+      "label": "Performance & Finance",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_perf",
+      "label": "Performance",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "safety_score",
+      "label": "Safety Score",
+      "fieldtype": "Float",
+      "read_only": true
+    },
+    {
+      "fieldname": "total_trips",
+      "label": "Total Trips (Lifetime)",
+      "fieldtype": "Int",
+      "read_only": true
+    },
+    {
+      "fieldname": "total_km_driven",
+      "label": "Total KM Driven",
+      "fieldtype": "Float",
+      "read_only": true
+    },
+    {
+      "fieldname": "column_break_perf1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "advance_balance",
+      "label": "Current Advance Balance",
+      "fieldtype": "Currency",
+      "description": "Positive = owed by Personnel; Negative = owed to Personnel",
+      "read_only": true
+    },
+    {
+      "fieldname": "last_retirement_date",
+      "label": "Last Retirement Date",
+      "fieldtype": "Date",
+      "read_only": true
+    },
+    {
+      "fieldname": "tab_dashboard",
+      "label": "Analytics Dashboard",
+      "fieldtype": "Tab Break"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": false,
+      "cancel": false,
+      "report": true,
+      "export": true,
+      "print": true,
+      "import": true
+    },
+    {
+      "role": "Haulage Operations Manager",
+      "read": true,
+      "report": true,
+      "export": true
+    },
+    {
+      "role": "Haulage Dispatcher",
+      "read": true
+    },
+    {
+      "role": "Haulage Fleet Officer",
+      "read": true
+    },
+    {
+      "role": "Haulage Maintenance Officer",
+      "read": true
+    },
+    {
+      "role": "Haulage Fuel Officer",
+      "read": true
+    },
+    {
+      "role": "Haulage Finance Officer",
+      "read": true
+    },
+    {
+      "role": "Haulage Personnel Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true
+    }
+  ],
+  "autoname": "series:PERS-.YYYY.-.#####",
+  "title_field": "personnel_name"
+}

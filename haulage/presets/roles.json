@@ -1,0 +1,15 @@
+{
+  "Haulage Operations Manager": "Oversees dispatch and fleet work, and submits or cancels eligible operational documents.",
+  "Haulage Dispatcher": "Prepares freight orders and trip records, and maintains dispatch masters.",
+  "Haulage Fleet Officer": "Maintains fleet unit, tyre and fleet service category registers.",
+  "Haulage Maintenance Officer": "Prepares fleet maintenance jobs and maintains service categories and tyres.",
+  "Haulage Fuel Officer": "Records fuel issues and reviews fuel use.",
+  "Haulage Telematics Officer": "Records GPS pings and works GPS alerts.",
+  "Haulage Compliance Officer": "Reviews expiry and telemetry exceptions and prepares damage claims.",
+  "Haulage Commercial Officer": "Prepares service agreements, rates, billing models, and billing reviews.",
+  "Haulage Commercial Manager": "Reviews commercial preparation and submits or cancels service agreements.",
+  "Haulage Finance Officer": "Prepares payment advice, vouchers, facilities, advances and retirements.",
+  "Haulage Personnel Officer": "Maintains the personnel register.",
+  "Haulage Executive Viewer": "Views fleet and dispatch performance.",
+  "Haulage Auditor": "Reviews company operational and finance evidence with read-only access."
+}

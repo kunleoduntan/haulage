@@ -1,0 +1,144 @@
+{
+  "name": "GPS Alert",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": false,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "fleet_unit",
+      "label": "Fleet Unit",
+      "fieldtype": "Link",
+      "required": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "options": "Fleet Unit"
+    },
+    {
+      "fieldname": "alert_type",
+      "label": "Alert Type",
+      "fieldtype": "Select",
+      "required": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "options": [
+        "Overspeed",
+        "Unauthorized Stop",
+        "Off-Route",
+        "Idle Too Long",
+        "Device Offline"
+      ]
+    },
+    {
+      "fieldname": "column_break_alert1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "alert_time",
+      "label": "Alert Time",
+      "fieldtype": "Datetime",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "trip",
+      "label": "Trip",
+      "fieldtype": "Link",
+      "description": "Set if this alert occurred during an active trip",
+      "options": "Dispatch Trip"
+    },
+    {
+      "fieldname": "sb_details",
+      "label": "Details",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "details",
+      "label": "Details",
+      "fieldtype": "Text"
+    },
+    {
+      "fieldname": "gps_ping",
+      "label": "Triggering GPS Ping",
+      "fieldtype": "Link",
+      "read_only": true,
+      "options": "GPS Ping"
+    },
+    {
+      "fieldname": "column_break_details1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "acknowledged",
+      "label": "Acknowledged",
+      "fieldtype": "Check",
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "default": "0"
+    },
+    {
+      "fieldname": "acknowledged_by",
+      "label": "Acknowledged By",
+      "fieldtype": "Data",
+      "read_only": true,
+      "description": "Source reference only (User)."
+    },
+    {
+      "fieldname": "generated_from_ping",
+      "label": "Automatic Alert Source",
+      "fieldtype": "Link",
+      "options": "GPS Ping",
+      "unique": true,
+      "read_only": true
+    },
+    {
+      "fieldname": "acknowledged_at",
+      "label": "Acknowledged At (UTC)",
+      "fieldtype": "Datetime",
+      "read_only": true
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": false,
+      "cancel": false,
+      "report": true,
+      "export": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Operations Manager",
+      "read": true,
+      "report": true,
+      "export": true
+    },
+    {
+      "role": "Haulage Telematics Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Compliance Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true
+    }
+  ],
+  "autoname": "series:GPSA-.YYYY.-.#####"
+}

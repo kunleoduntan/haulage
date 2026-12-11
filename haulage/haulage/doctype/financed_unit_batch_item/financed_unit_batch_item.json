@@ -1,0 +1,42 @@
+{
+  "name": "Financed Unit Batch Item",
+  "module": "Haulage",
+  "istable": true,
+  "is_submittable": false,
+  "track_changes": false,
+  "fields": [
+    {
+      "fieldname": "fleet_unit",
+      "label": "Fleet Unit",
+      "fieldtype": "Link",
+      "required": true,
+      "in_list_view": true,
+      "options": "Fleet Unit"
+    },
+    {
+      "fieldname": "unit_cost",
+      "label": "Unit Acquisition Cost",
+      "fieldtype": "Currency",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "column_break_fub1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "apportionment_percent",
+      "label": "Loan Apportionment %",
+      "fieldtype": "Float",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "outstanding_balance",
+      "label": "Outstanding Balance",
+      "fieldtype": "Currency",
+      "read_only": true,
+      "in_list_view": true
+    }
+  ],
+  "permissions": []
+}
