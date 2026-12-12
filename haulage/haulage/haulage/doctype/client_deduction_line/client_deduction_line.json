@@ -1,0 +1,60 @@
+{
+  "name": "Client Deduction Line",
+  "module": "Haulage",
+  "istable": true,
+  "is_submittable": false,
+  "track_changes": false,
+  "fields": [
+    {
+      "fieldname": "deduction_type",
+      "label": "Deduction Type",
+      "fieldtype": "Select",
+      "required": true,
+      "in_list_view": true,
+      "options": [
+        "Client-Supplied Fuel",
+        "Damage Claim",
+        "SLA/Contract Penalty",
+        "Other"
+      ]
+    },
+    {
+      "fieldname": "fleet_unit",
+      "label": "Fleet Unit",
+      "fieldtype": "Link",
+      "in_list_view": true,
+      "options": "Fleet Unit"
+    },
+    {
+      "fieldname": "column_break_cdl1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "reference_doctype",
+      "label": "Reference Doctype",
+      "fieldtype": "Data",
+      "description": "Source reference only (DocType)."
+    },
+    {
+      "fieldname": "reference_name",
+      "label": "Reference Name",
+      "fieldtype": "Data",
+      "in_list_view": true,
+      "description": "Source reference only (reference_doctype)."
+    },
+    {
+      "fieldname": "amount",
+      "label": "Amount",
+      "fieldtype": "Currency",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "remarks",
+      "label": "Remarks",
+      "fieldtype": "Text"
+    }
+  ],
+  "permissions": []
+}

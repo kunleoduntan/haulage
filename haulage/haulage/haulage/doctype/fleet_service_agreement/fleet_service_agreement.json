@@ -1,0 +1,269 @@
+{
+  "name": "Fleet Service Agreement",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": true,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "tab_contract",
+      "label": "Contract",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_parties",
+      "label": "Parties & Type",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "contract_title",
+      "label": "Contract Title",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "customer",
+      "label": "Client",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "description": "Source reference only (Customer)."
+    },
+    {
+      "fieldname": "contract_type",
+      "label": "Contract Type",
+      "fieldtype": "Select",
+      "required": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "options": [
+        "Dedicated Fleet - Company Owned",
+        "Dedicated Fleet - Financed",
+        "Ad-hoc Trip-Based",
+        "Mixed"
+      ]
+    },
+    {
+      "fieldname": "column_break_parties1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "contract_period_from",
+      "label": "Contract Period From",
+      "fieldtype": "Date",
+      "required": true
+    },
+    {
+      "fieldname": "contract_period_to",
+      "label": "Contract Period To",
+      "fieldtype": "Date",
+      "required": true
+    },
+    {
+      "fieldname": "auto_renewal_reminder_days",
+      "label": "Renewal Reminder (days before expiry)",
+      "fieldtype": "Int",
+      "default": "90"
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "in_list_view": true,
+      "default": "Draft",
+      "options": [
+        "Draft",
+        "Active",
+        "Expiring Soon",
+        "Expired",
+        "Terminated"
+      ]
+    },
+    {
+      "fieldname": "sb_responsibility",
+      "label": "Responsibility Matrix",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "default_fuel_responsibility",
+      "label": "Default Fuel Responsibility",
+      "fieldtype": "Select",
+      "description": "Can be overridden per Trip",
+      "default": "Company-Fueled",
+      "options": [
+        "Company-Fueled",
+        "Client-Fueled",
+        "Shared"
+      ]
+    },
+    {
+      "fieldname": "driver_supplied_by",
+      "label": "Driver Supplied By",
+      "fieldtype": "Select",
+      "options": [
+        "Haulage Company",
+        "Client"
+      ]
+    },
+    {
+      "fieldname": "column_break_resp1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "maintenance_responsibility",
+      "label": "Maintenance Responsibility",
+      "fieldtype": "Select",
+      "options": [
+        "Haulage Company",
+        "Client",
+        "Shared"
+      ]
+    },
+    {
+      "fieldname": "tyre_responsibility",
+      "label": "Tyre Responsibility",
+      "fieldtype": "Select",
+      "options": [
+        "Haulage Company",
+        "Client",
+        "Shared"
+      ]
+    },
+    {
+      "fieldname": "insurance_responsibility",
+      "label": "Insurance Responsibility",
+      "fieldtype": "Select",
+      "options": [
+        "Haulage Company",
+        "Client"
+      ]
+    },
+    {
+      "fieldname": "sb_sla",
+      "label": "SLA & Penalties",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "sla_terms",
+      "label": "SLA Terms",
+      "fieldtype": "Text"
+    },
+    {
+      "fieldname": "kpi_breach_penalty_formula",
+      "label": "KPI Breach Penalty Formula",
+      "fieldtype": "Text",
+      "description": "e.g. 'late delivery % beyond 5% -> 1% invoice deduction per additional %'"
+    },
+    {
+      "fieldname": "column_break_sla1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "bank_guarantee_reference",
+      "label": "Bank Guarantee / Performance Bond Ref",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "bank_guarantee_expiry",
+      "label": "Bank Guarantee Expiry",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "tab_billing",
+      "label": "Billing & Financing",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_billing",
+      "label": "Billing",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "default_billing_model",
+      "label": "Default Billing Model",
+      "fieldtype": "Link",
+      "description": "Pre-selected on Trips/Orders under this Contract; can still be changed per transaction",
+      "options": "Billing Model"
+    },
+    {
+      "fieldname": "column_break_billing1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "financing_facility",
+      "label": "Linked Financing Facility",
+      "fieldtype": "Link",
+      "depends_on": "eval:doc.contract_type=='Dedicated Fleet - Financed'",
+      "options": "Fleet Financing Facility"
+    },
+    {
+      "fieldname": "tab_dashboard",
+      "label": "Analytics Dashboard",
+      "fieldtype": "Tab Break"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": true,
+      "cancel": true,
+      "report": true,
+      "export": true,
+      "print": true,
+      "amend": true
+    },
+    {
+      "role": "Haulage Operations Manager",
+      "read": true,
+      "report": true,
+      "export": true
+    },
+    {
+      "role": "Haulage Dispatcher",
+      "read": true
+    },
+    {
+      "role": "Haulage Fleet Officer",
+      "read": true
+    },
+    {
+      "role": "Haulage Commercial Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Commercial Manager",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true,
+      "submit": true,
+      "cancel": true,
+      "amend": true
+    },
+    {
+      "role": "Haulage Finance Officer",
+      "read": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true
+    }
+  ],
+  "autoname": "series:FSA-.YYYY.-.#####"
+}

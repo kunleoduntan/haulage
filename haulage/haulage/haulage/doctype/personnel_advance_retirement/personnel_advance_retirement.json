@@ -1,0 +1,164 @@
+{
+  "name": "Personnel Advance Retirement",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": false,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "sb_reference",
+      "label": "Reference",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "personnel_advance",
+      "label": "Personnel Advance",
+      "fieldtype": "Link",
+      "required": true,
+      "in_list_view": true,
+      "options": "Personnel Advance"
+    },
+    {
+      "fieldname": "personnel",
+      "label": "Personnel",
+      "fieldtype": "Link",
+      "in_list_view": true,
+      "options": "Personnel",
+      "fetch_from": "personnel_advance.personnel"
+    },
+    {
+      "fieldname": "trip",
+      "label": "Trip",
+      "fieldtype": "Link",
+      "options": "Dispatch Trip",
+      "fetch_from": "personnel_advance.trip"
+    },
+    {
+      "fieldname": "fleet_unit",
+      "label": "Fleet Unit",
+      "fieldtype": "Link",
+      "options": "Fleet Unit",
+      "fetch_from": "personnel_advance.fleet_unit"
+    },
+    {
+      "fieldname": "column_break_ref1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "retirement_date",
+      "label": "Retirement Date",
+      "fieldtype": "Date",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "total_advance_amount",
+      "label": "Total Advance Amount",
+      "fieldtype": "Currency",
+      "read_only": true,
+      "fetch_from": "personnel_advance.amount"
+    },
+    {
+      "fieldname": "sb_lines",
+      "label": "Retirement Expense Lines",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "retirement_lines",
+      "label": "Retirement Expense Lines",
+      "fieldtype": "Table",
+      "options": "Retirement Expense Line"
+    },
+    {
+      "fieldname": "total_retired_amount",
+      "label": "Total Retired Amount",
+      "fieldtype": "Currency",
+      "read_only": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "sb_variance",
+      "label": "Variance",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "variance_amount",
+      "label": "Variance",
+      "fieldtype": "Currency",
+      "description": "Positive = unretired balance owed BY Personnel. Negative = amount owed TO Personnel (spent beyond advance).",
+      "read_only": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "variance_status",
+      "label": "Variance Status",
+      "fieldtype": "Select",
+      "read_only": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "options": [
+        "Balanced",
+        "Owed by Personnel",
+        "Owed to Personnel"
+      ]
+    },
+    {
+      "fieldname": "column_break_var1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "settlement_action",
+      "label": "Settlement Action",
+      "fieldtype": "Select",
+      "depends_on": "eval:doc.variance_status && doc.variance_status!='Balanced'",
+      "options": [
+        "Deduct from Next Advance",
+        "Reimburse via Payment Entry",
+        "Waive"
+      ]
+    },
+    {
+      "fieldname": "settlement_reference",
+      "label": "Settlement Reference",
+      "fieldtype": "Data",
+      "read_only": true
+    },
+    {
+      "fieldname": "settlement_payment_entry",
+      "label": "Settlement Payment Entry",
+      "fieldtype": "Data",
+      "read_only": true,
+      "description": "Source reference only (Payment Entry)."
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": false,
+      "cancel": false,
+      "report": true,
+      "export": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Finance Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true
+    }
+  ],
+  "autoname": "series:PADR-.YYYY.-.#####"
+}

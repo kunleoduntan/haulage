@@ -1,0 +1,93 @@
+{
+  "name": "Transport Depot",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": false,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "sb_main",
+      "label": "Depot Details",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "depot_name",
+      "label": "Depot/Yard Name",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "depot_type",
+      "label": "Type",
+      "fieldtype": "Select",
+      "in_list_view": true,
+      "options": [
+        "Company Yard",
+        "Client Depot",
+        "Port Terminal",
+        "Other"
+      ]
+    },
+    {
+      "fieldname": "column_break_main1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "address",
+      "label": "Address",
+      "fieldtype": "Text"
+    },
+    {
+      "fieldname": "customer",
+      "label": "Linked Client (if Client Depot)",
+      "fieldtype": "Data",
+      "depends_on": "eval:doc.depot_type=='Client Depot'",
+      "description": "Source reference only (Customer)."
+    },
+    {
+      "fieldname": "geo_coordinates",
+      "label": "GPS Coordinates",
+      "fieldtype": "Data"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": false,
+      "cancel": false,
+      "report": true,
+      "export": true,
+      "print": true,
+      "import": true
+    },
+    {
+      "role": "Haulage Operations Manager",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Dispatcher",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true
+    }
+  ],
+  "autoname": "field:depot_name",
+  "title_field": "depot_name"
+}

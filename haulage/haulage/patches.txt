@@ -1,0 +1,7 @@
+[pre_model_sync]
+haulage.patches.rename_doctypes
+
+[post_model_sync]
+haulage.patches.install_print_formats
+haulage.patches.seed_operating_masters
+haulage.patches.install_roles

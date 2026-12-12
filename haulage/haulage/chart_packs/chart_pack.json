@@ -1,0 +1,103 @@
+{
+ "id": "haulage",
+ "title": "Haulage - Fleet Haulage Operators",
+ "description": "Fleet haulage accounts (motor vehicle cost and depreciation, haulage revenue, trip costs, fleet servicing) from the reviewed Haulage fleet chart. Missing standard parents are rebuilt automatically.",
+ "accounts": [
+  {
+   "code": "1021",
+   "name": "Motor Vehicle @ cost",
+   "parent": "1020",
+   "group": "PROPERTY, PLANT AND EQUIPMENT",
+   "type": "FIXED_ASSET",
+   "is_group": 0
+  },
+  {
+   "code": "1023",
+   "name": "Acc. Dep - Motor Vehicle",
+   "parent": "1020",
+   "group": "PROPERTY, PLANT AND EQUIPMENT",
+   "type": "ACCUM_DEPRECIATION",
+   "is_group": 0
+  },
+  {
+   "code": "8402",
+   "name": "Depreciation Expense - Motor vehicle",
+   "parent": "8400",
+   "group": "DEPRECIATION AND AMORTISATION",
+   "type": "OPERATING_EXPENSE",
+   "is_group": 0
+  },
+  {
+   "code": "8804",
+   "name": "Interest on loan",
+   "parent": "8800",
+   "group": "FINANCE CHARGES",
+   "type": "FINANCE_COST",
+   "is_group": 0
+  },
+  {
+   "code": "HLG-7001",
+   "name": "Haulage freight revenue",
+   "parent": "7000",
+   "group": "REVENUE",
+   "type": "REVENUE",
+   "is_group": 0
+  },
+  {
+   "code": "HLG-7002",
+   "name": "Detention and demurrage revenue",
+   "parent": "7000",
+   "group": "REVENUE",
+   "type": "REVENUE",
+   "is_group": 0
+  },
+  {
+   "code": "HLG-7581",
+   "name": "Trip fuel and lubricants",
+   "parent": "7500",
+   "group": "COST OF SALES",
+   "type": "COST_OF_SALES",
+   "is_group": 0
+  },
+  {
+   "code": "HLG-7582",
+   "name": "Trip tolls and route charges",
+   "parent": "7500",
+   "group": "COST OF SALES",
+   "type": "COST_OF_SALES",
+   "is_group": 0
+  },
+  {
+   "code": "HLG-7583",
+   "name": "Subcontracted transport",
+   "parent": "7500",
+   "group": "COST OF SALES",
+   "type": "COST_OF_SALES",
+   "is_group": 0
+  },
+  {
+   "code": "HLG-7584",
+   "name": "Trip loading and unloading charges",
+   "parent": "7500",
+   "group": "COST OF SALES",
+   "type": "COST_OF_SALES",
+   "is_group": 0
+  },
+  {
+   "code": "HLG-8301",
+   "name": "Fleet servicing and repairs",
+   "parent": "8300",
+   "group": "ADMINISTRATIVE EXPENSES",
+   "type": "OPERATING_EXPENSE",
+   "is_group": 0
+  },
+  {
+   "code": "HLG-8302",
+   "name": "Fleet tyres and consumables",
+   "parent": "8300",
+   "group": "ADMINISTRATIVE EXPENSES",
+   "type": "OPERATING_EXPENSE",
+   "is_group": 0
+  }
+ ]
+}

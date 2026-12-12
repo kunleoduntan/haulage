@@ -1,0 +1,201 @@
+{
+  "name": "Fleet Ledger Entry",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": false,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "sb_core",
+      "label": "Entry Details",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "fleet_unit",
+      "label": "Fleet Unit",
+      "fieldtype": "Link",
+      "required": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "options": "Fleet Unit"
+    },
+    {
+      "fieldname": "posting_date",
+      "label": "Posting Date",
+      "fieldtype": "Date",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "transaction_category",
+      "label": "Category",
+      "fieldtype": "Select",
+      "required": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "options": [
+        "Revenue",
+        "Expense",
+        "Deduction",
+        "Surcharge",
+        "Loan Repayment",
+        "Depreciation"
+      ]
+    },
+    {
+      "fieldname": "column_break_core1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "transaction_type",
+      "label": "Transaction Type",
+      "fieldtype": "Select",
+      "required": true,
+      "in_list_view": true,
+      "options": [
+        "Trip Revenue",
+        "Management Fee",
+        "Surcharge - Distance",
+        "Surcharge - Fuel Index",
+        "Surcharge - Waiting/Demurrage",
+        "Surcharge - Escort",
+        "Fuel Expense (Company-Paid)",
+        "Fuel Expense (Client-Supplied, Notional)",
+        "Maintenance",
+        "Oil/Lubricants",
+        "Tyres",
+        "License/Compliance Renewal",
+        "Driver Salary/Allowance",
+        "Toll",
+        "Insurance",
+        "Depreciation",
+        "Loan Principal Repayment",
+        "Loan Interest Repayment",
+        "Deduction - Client Fuel Netting",
+        "Deduction - Damage Claim",
+        "Deduction - SLA Penalty",
+        "Other"
+      ]
+    },
+    {
+      "fieldname": "amount",
+      "label": "Amount",
+      "fieldtype": "Currency",
+      "description": "Positive value; sign is determined by Category (Revenue/Surcharge add, Expense/Deduction/Loan/Depreciation subtract)",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "running_balance",
+      "label": "Running Balance (Unit Net P&L)",
+      "fieldtype": "Currency",
+      "read_only": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "sb_reference",
+      "label": "Source Reference",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "reference_doctype",
+      "label": "Reference Doctype",
+      "fieldtype": "Data",
+      "description": "Source reference only (DocType)."
+    },
+    {
+      "fieldname": "reference_name",
+      "label": "Reference Name",
+      "fieldtype": "Data",
+      "description": "Source reference only (reference_doctype)."
+    },
+    {
+      "fieldname": "column_break_ref1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "haulage_contract",
+      "label": "Contract",
+      "fieldtype": "Link",
+      "options": "Fleet Service Agreement"
+    },
+    {
+      "fieldname": "customer",
+      "label": "Client",
+      "fieldtype": "Data",
+      "description": "Source reference only (Customer).",
+      "fetch_from": "haulage_contract.customer"
+    },
+    {
+      "fieldname": "sb_notes",
+      "label": "Notes",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "remarks",
+      "label": "Remarks",
+      "fieldtype": "Text"
+    },
+    {
+      "fieldname": "sb_settlement",
+      "label": "Cash Settlement",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "paid",
+      "label": "Paid / Settled",
+      "fieldtype": "Check",
+      "description": "Set automatically once a Payment Entry or Journal Entry is created against this accrual",
+      "read_only": true,
+      "in_list_view": true,
+      "default": "0"
+    },
+    {
+      "fieldname": "column_break_settle1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "payment_entry",
+      "label": "Payment Entry",
+      "fieldtype": "Data",
+      "description": "Source reference only (Payment Entry).",
+      "read_only": true
+    },
+    {
+      "fieldname": "journal_entry",
+      "label": "Journal Entry",
+      "fieldtype": "Data",
+      "description": "Source reference only (Journal Entry).",
+      "read_only": true
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": false,
+      "write": false,
+      "submit": false,
+      "cancel": false,
+      "report": true,
+      "export": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Finance Officer",
+      "read": true,
+      "report": true,
+      "export": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true
+    }
+  ],
+  "autoname": "series:FLE-.YYYY.-.#####"
+}

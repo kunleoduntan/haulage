@@ -1,0 +1,104 @@
+{
+  "name": "Monthly Billing Review",
+  "module": "Haulage",
+  "autoname": "series:HMBR-.#####",
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "billing_model",
+      "fieldtype": "Link",
+      "options": "Billing Model",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "fleet_unit",
+      "fieldtype": "Link",
+      "options": "Fleet Unit",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "billing_month",
+      "fieldtype": "Date",
+      "required": true,
+      "in_list_view": true,
+      "description": "Enter the first day of the month."
+    },
+    {
+      "fieldname": "haulage_contract",
+      "fieldtype": "Link",
+      "options": "Fleet Service Agreement",
+      "read_only": true
+    },
+    {
+      "fieldname": "trip_count",
+      "fieldtype": "Int",
+      "read_only": true
+    },
+    {
+      "fieldname": "distance_km",
+      "fieldtype": "Float",
+      "read_only": true,
+      "label": "Eligible Trip Distance (km)"
+    },
+    {
+      "fieldname": "fixed_amount",
+      "fieldtype": "Currency",
+      "read_only": true
+    },
+    {
+      "fieldname": "variable_amount",
+      "fieldtype": "Currency",
+      "read_only": true
+    },
+    {
+      "fieldname": "estimated_amount",
+      "fieldtype": "Currency",
+      "read_only": true,
+      "in_list_view": true
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "write": true,
+      "create": true,
+      "delete": true,
+      "report": true,
+      "export": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Commercial Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Commercial Manager",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Finance Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true
+    }
+  ]
+}

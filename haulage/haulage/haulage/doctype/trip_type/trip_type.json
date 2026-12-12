@@ -1,0 +1,71 @@
+{
+  "name": "Trip Type",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": false,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "trip_type_name",
+      "label": "Trip Type",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "description",
+      "label": "Description",
+      "fieldtype": "Text"
+    },
+    {
+      "fieldname": "requires_weighbridge",
+      "label": "Requires Weighbridge",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "requires_escort",
+      "label": "Typically Requires Escort",
+      "fieldtype": "Check",
+      "default": "0"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": false,
+      "cancel": false,
+      "report": true,
+      "export": true,
+      "print": true,
+      "import": true
+    },
+    {
+      "role": "Haulage Operations Manager",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Dispatcher",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true
+    }
+  ],
+  "autoname": "field:trip_type_name",
+  "title_field": "trip_type_name"
+}

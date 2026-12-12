@@ -1,0 +1,203 @@
+{
+  "name": "Fuel Issue",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": true,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "sb_issue",
+      "label": "Fuel Issue",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "fleet_unit",
+      "label": "Fleet Unit",
+      "fieldtype": "Link",
+      "required": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "options": "Fleet Unit"
+    },
+    {
+      "fieldname": "trip",
+      "label": "Trip",
+      "fieldtype": "Link",
+      "description": "Optional — link to a specific Trip, or leave blank for a general fill-up not tied to one trip",
+      "in_list_view": true,
+      "options": "Dispatch Trip"
+    },
+    {
+      "fieldname": "personnel",
+      "label": "Driver",
+      "fieldtype": "Link",
+      "in_list_view": true,
+      "options": "Personnel"
+    },
+    {
+      "fieldname": "column_break_issue1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "issue_date",
+      "label": "Issue Date",
+      "fieldtype": "Date",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "fuel_type",
+      "label": "Fuel Type",
+      "fieldtype": "Select",
+      "default": "Diesel",
+      "options": [
+        "Diesel",
+        "Petrol",
+        "Gas"
+      ]
+    },
+    {
+      "fieldname": "issue_method",
+      "label": "Issue Method",
+      "fieldtype": "Select",
+      "required": true,
+      "in_list_view": true,
+      "options": [
+        "Company Pump",
+        "Fuel Card",
+        "Voucher",
+        "Station Purchase",
+        "Client-Supplied"
+      ]
+    },
+    {
+      "fieldname": "sb_quantity",
+      "label": "Quantity & Cost",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "litres_issued",
+      "label": "Litres Issued",
+      "fieldtype": "Float",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "rate_per_litre",
+      "label": "Rate per Litre",
+      "fieldtype": "Currency",
+      "required": true
+    },
+    {
+      "fieldname": "column_break_qty1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "total_cost",
+      "label": "Total Cost",
+      "fieldtype": "Currency",
+      "read_only": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "odometer_reading",
+      "label": "Odometer Reading (km)",
+      "fieldtype": "Float"
+    },
+    {
+      "fieldname": "sb_vendor",
+      "label": "Vendor",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "fuel_vendor",
+      "label": "Fuel Vendor",
+      "fieldtype": "Data",
+      "description": "Source reference only (Supplier)."
+    },
+    {
+      "fieldname": "station_name",
+      "label": "Station Name",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "column_break_vendor1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "consumption_anomaly_flag",
+      "label": "Consumption Anomaly Flagged",
+      "fieldtype": "Check",
+      "description": "Auto-flagged when litres issued deviates significantly from the unit's rolling average km/litre — a possible theft or leak indicator, not a conclusion",
+      "read_only": true,
+      "default": "0"
+    },
+    {
+      "fieldname": "fleet_ledger_entry",
+      "label": "Fleet Ledger Entry",
+      "fieldtype": "Link",
+      "read_only": true,
+      "options": "Fleet Ledger Entry",
+      "hidden": true,
+      "required": false
+    },
+    {
+      "fieldname": "remarks",
+      "label": "Remarks",
+      "fieldtype": "Text"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": true,
+      "cancel": true,
+      "report": true,
+      "export": true,
+      "print": true,
+      "amend": true
+    },
+    {
+      "role": "Haulage Operations Manager",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true,
+      "submit": true,
+      "cancel": true,
+      "amend": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Fuel Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Finance Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true,
+      "print": true
+    }
+  ],
+  "autoname": "series:FUEL-.YYYY.-.#####"
+}

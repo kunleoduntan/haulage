@@ -1,0 +1,24 @@
+{
+  "name": "Fleet Compliance Expiry",
+  "module": "Haulage",
+  "type": "script",
+  "ref_doctype": "Fleet Unit",
+  "roles": [
+    "System Manager",
+    "Haulage Operations Manager",
+    "Haulage Fleet Officer",
+    "Haulage Compliance Officer",
+    "Haulage Auditor"
+  ],
+  "filters": [
+    {
+      "fieldname": "fleet_unit",
+      "fieldtype": "Link",
+      "options": "Fleet Unit"
+    },
+    {
+      "fieldname": "as_of",
+      "fieldtype": "Date"
+    }
+  ]
+}

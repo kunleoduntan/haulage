@@ -1,0 +1,199 @@
+{
+  "name": "Billing Model",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": false,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "tab_main",
+      "label": "Billing Model",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_identity",
+      "label": "Identity",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "billing_model_name",
+      "label": "Billing Model Name",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "billing_type",
+      "label": "Billing Type",
+      "fieldtype": "Select",
+      "description": "Determines which section below applies. Individual Trips/Orders can override this default at transaction level.",
+      "required": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "options": [
+        "Per KM",
+        "Per Trip (Flat)",
+        "Per Tonne/Load",
+        "Monthly Fixed + Variable",
+        "Custom Formula"
+      ]
+    },
+    {
+      "fieldname": "column_break_identity1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "is_default",
+      "label": "Set as Default for Contract",
+      "fieldtype": "Check",
+      "description": "If checked, this model is pre-selected on Trips/Orders under the linked Contract, but can still be changed per transaction",
+      "default": "0"
+    },
+    {
+      "fieldname": "haulage_contract",
+      "label": "Contract",
+      "fieldtype": "Link",
+      "required": true,
+      "in_list_view": true,
+      "options": "Fleet Service Agreement"
+    },
+    {
+      "fieldname": "rate_card",
+      "label": "Rate Card",
+      "fieldtype": "Link",
+      "description": "Supplies underlying rate (client x route x truck type x cargo type x fuel-index) for Per KM / Per Trip / Per Tonne types",
+      "options": "Rate Card"
+    },
+    {
+      "fieldname": "sb_simple_rate",
+      "label": "Per KM / Per Trip / Per Tonne Settings",
+      "fieldtype": "Section Break",
+      "depends_on": "eval:['Per KM','Per Trip (Flat)','Per Tonne/Load'].includes(doc.billing_type)"
+    },
+    {
+      "fieldname": "rate_amount",
+      "label": "Rate",
+      "fieldtype": "Currency"
+    },
+    {
+      "fieldname": "column_break_simple1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "fuel_index_adjustable",
+      "label": "Adjust with Fuel Price Index",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "sb_fixed_variable",
+      "label": "Monthly Fixed + Variable Settings",
+      "fieldtype": "Section Break",
+      "depends_on": "eval:doc.billing_type=='Monthly Fixed + Variable'"
+    },
+    {
+      "fieldname": "fixed_cost_components",
+      "label": "Fixed Cost Components",
+      "fieldtype": "Table",
+      "options": "Fixed Cost Component"
+    },
+    {
+      "fieldname": "column_break_fv1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "variable_basis",
+      "label": "Variable Component Basis",
+      "fieldtype": "Select",
+      "options": [
+        "Per-KM Rate x KM Travelled",
+        "Actual Cost Recharge",
+        "Actual Cost Recharge + Margin %",
+        "Blend of Per-KM and Actual Recharge"
+      ]
+    },
+    {
+      "fieldname": "variable_per_km_rate",
+      "label": "Variable Per-KM Rate",
+      "fieldtype": "Currency",
+      "depends_on": "eval:['Per-KM Rate x KM Travelled','Blend of Per-KM and Actual Recharge'].includes(doc.variable_basis)"
+    },
+    {
+      "fieldname": "variable_margin_percent",
+      "label": "Recharge Margin %",
+      "fieldtype": "Float",
+      "depends_on": "eval:doc.variable_basis=='Actual Cost Recharge + Margin %'"
+    },
+    {
+      "fieldname": "sb_custom",
+      "label": "Custom Formula",
+      "fieldtype": "Section Break",
+      "depends_on": "eval:doc.billing_type=='Custom Formula'"
+    },
+    {
+      "fieldname": "custom_formula",
+      "label": "Formula",
+      "fieldtype": "Text",
+      "description": "Simple rate x basis expression, evaluated at billing time, e.g. 'rate_amount * trip.distance_km * 1.1'"
+    },
+    {
+      "fieldname": "tab_dashboard",
+      "label": "Analytics Dashboard",
+      "fieldtype": "Tab Break"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": false,
+      "cancel": false,
+      "report": true,
+      "export": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Operations Manager",
+      "read": true,
+      "report": true,
+      "export": true
+    },
+    {
+      "role": "Haulage Dispatcher",
+      "read": true
+    },
+    {
+      "role": "Haulage Commercial Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Commercial Manager",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Finance Officer",
+      "read": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true
+    }
+  ],
+  "autoname": "field:billing_model_name",
+  "title_field": "billing_model_name"
+}

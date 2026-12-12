@@ -1,0 +1,24 @@
+{
+  "name": "Haulage Fleet Status",
+  "module": "Haulage",
+  "type": "summary",
+  "ref_doctype": "Fleet Unit",
+  "roles": [
+    "System Manager",
+    "Haulage Operations Manager",
+    "Haulage Fleet Officer",
+    "Haulage Compliance Officer",
+    "Haulage Executive Viewer",
+    "Haulage Auditor"
+  ],
+  "group_by": [
+    "status"
+  ],
+  "measures": [
+    {
+      "fn": "count",
+      "alias": "record_count",
+      "label": "Records"
+    }
+  ]
+}

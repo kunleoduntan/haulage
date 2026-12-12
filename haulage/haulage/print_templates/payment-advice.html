@@ -1,0 +1,27 @@
+<article class="hp">
+<header><p class="eyebrow">Haulage</p><h1>Client Payment Advice Statement</h1><p class="muted">{{ doc.name }}</p></header>
+<table class="vp-head"><tbody>
+<tr><th>Customer</th><td>{{ doc.customer }}</td></tr>
+<tr><th>Agreement</th><td>{{ doc.haulage_contract }}</td></tr>
+<tr><th>Period from</th><td>{{ doc.period_from }}</td></tr>
+<tr><th>Period to</th><td>{{ doc.period_to }}</td></tr>
+<tr><th>Gross amount invoiced</th><td>{{ doc.gross_amount_invoiced }}</td></tr>
+<tr><th>Deductions</th><td>{{ doc.total_deductions }}</td></tr>
+<tr><th>Surcharges</th><td>{{ doc.total_surcharges }}</td></tr>
+<tr><th>Net expected</th><td>{{ doc.net_amount_expected }}</td></tr>
+<tr><th>Recorded receipts</th><td>{{ doc.actual_amount_received }}</td></tr>
+<tr><th>Variance</th><td>{{ doc.variance_amount }}</td></tr>
+<tr><th>Review status</th><td>{{ doc.variance_status }}</td></tr>
+</tbody></table>
+{% if doc.deduction_lines %}
+<h2>Deduction lines</h2>
+<table><thead><tr><th>Type</th><th>Amount</th></tr></thead>
+<tbody>
+{% for row in doc.deduction_lines %}
+<tr><td>{{ row.deduction_type }}</td><td>{{ row.amount }}</td></tr>
+{% endfor %}
+</tbody></table>
+{% endif %}
+<p class="muted">Reconciliation working paper</p>
+{% if doc.approval_signatures %}<h2>Approval trail</h2><p>{{ doc.approval_signatures }}</p>{% endif %}
+</article>

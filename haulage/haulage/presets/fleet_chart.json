@@ -1,0 +1,127 @@
+{
+  "baseline": "VeloraERP 2.106.34 standard IFRS chart (migration_samples.json)",
+  "accounts": [
+    {
+      "code": "1021",
+      "title": "Motor Vehicle @ cost",
+      "parent": "1020",
+      "parent_type": "FIXED_ASSET",
+      "group": "PROPERTY, PLANT AND EQUIPMENT",
+      "account_type": "FIXED_ASSET",
+      "root_type": "Asset",
+      "origin": "VeloraERP standard"
+    },
+    {
+      "code": "1023",
+      "title": "Acc. Dep - Motor Vehicle",
+      "parent": "1020",
+      "parent_type": "FIXED_ASSET",
+      "group": "PROPERTY, PLANT AND EQUIPMENT",
+      "account_type": "ACCUM_DEPRECIATION",
+      "root_type": "Asset",
+      "origin": "VeloraERP standard"
+    },
+    {
+      "code": "8402",
+      "title": "Depreciation Expense - Motor vehicle",
+      "parent": "8400",
+      "parent_type": "OPERATING_EXPENSE",
+      "group": "DEPRECIATION AND AMORTISATION",
+      "account_type": "OPERATING_EXPENSE",
+      "root_type": "Expense",
+      "origin": "VeloraERP standard",
+      "standard_tax_treatment": "Not tax allowed"
+    },
+    {
+      "code": "8804",
+      "title": "Interest on loan",
+      "parent": "8800",
+      "parent_type": "FINANCE_COST",
+      "group": "FINANCE CHARGES",
+      "account_type": "FINANCE_COST",
+      "root_type": "Expense",
+      "origin": "VeloraERP standard",
+      "standard_tax_treatment": "Allowable"
+    },
+    {
+      "code": "HLG-7001",
+      "title": "Haulage freight revenue",
+      "parent": "7000",
+      "parent_type": "REVENUE",
+      "group": "REVENUE",
+      "account_type": "REVENUE",
+      "root_type": "Income",
+      "origin": "Haulage extension"
+    },
+    {
+      "code": "HLG-7002",
+      "title": "Detention and demurrage revenue",
+      "parent": "7000",
+      "parent_type": "REVENUE",
+      "group": "REVENUE",
+      "account_type": "REVENUE",
+      "root_type": "Income",
+      "origin": "Haulage extension"
+    },
+    {
+      "code": "HLG-7581",
+      "title": "Trip fuel and lubricants",
+      "parent": "7500",
+      "parent_type": "COST_OF_SALES",
+      "group": "COST OF SALES",
+      "account_type": "COST_OF_SALES",
+      "root_type": "Expense",
+      "origin": "Haulage extension"
+    },
+    {
+      "code": "HLG-7582",
+      "title": "Trip tolls and route charges",
+      "parent": "7500",
+      "parent_type": "COST_OF_SALES",
+      "group": "COST OF SALES",
+      "account_type": "COST_OF_SALES",
+      "root_type": "Expense",
+      "origin": "Haulage extension"
+    },
+    {
+      "code": "HLG-7583",
+      "title": "Subcontracted transport",
+      "parent": "7500",
+      "parent_type": "COST_OF_SALES",
+      "group": "COST OF SALES",
+      "account_type": "COST_OF_SALES",
+      "root_type": "Expense",
+      "origin": "Haulage extension"
+    },
+    {
+      "code": "HLG-7584",
+      "title": "Trip loading and unloading charges",
+      "parent": "7500",
+      "parent_type": "COST_OF_SALES",
+      "group": "COST OF SALES",
+      "account_type": "COST_OF_SALES",
+      "root_type": "Expense",
+      "origin": "Haulage extension"
+    },
+    {
+      "code": "HLG-8301",
+      "title": "Fleet servicing and repairs",
+      "parent": "8300",
+      "parent_type": "OPERATING_EXPENSE",
+      "group": "ADMINISTRATIVE EXPENSES",
+      "account_type": "OPERATING_EXPENSE",
+      "root_type": "Expense",
+      "origin": "Haulage extension"
+    },
+    {
+      "code": "HLG-8302",
+      "title": "Fleet tyres and consumables",
+      "parent": "8300",
+      "parent_type": "OPERATING_EXPENSE",
+      "group": "ADMINISTRATIVE EXPENSES",
+      "account_type": "OPERATING_EXPENSE",
+      "root_type": "Expense",
+      "origin": "Haulage extension"
+    }
+  ]
+}

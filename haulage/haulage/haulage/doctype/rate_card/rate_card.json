@@ -1,0 +1,162 @@
+{
+  "name": "Rate Card",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": false,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "sb_matrix",
+      "label": "Rate Matrix",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "customer",
+      "label": "Client",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "description": "Source reference only (Customer)."
+    },
+    {
+      "fieldname": "route",
+      "label": "Route",
+      "fieldtype": "Link",
+      "in_list_view": true,
+      "options": "Route"
+    },
+    {
+      "fieldname": "unit_type",
+      "label": "Fleet Unit Type",
+      "fieldtype": "Select",
+      "in_list_view": true,
+      "options": [
+        "Truck",
+        "Trailer",
+        "Tanker",
+        "Flatbed",
+        "Van",
+        "Bus",
+        "Other"
+      ]
+    },
+    {
+      "fieldname": "column_break_matrix1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "cargo_type",
+      "label": "Cargo Type",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "rate",
+      "label": "Rate",
+      "fieldtype": "Currency",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "rate_basis",
+      "label": "Rate Basis",
+      "fieldtype": "Select",
+      "required": true,
+      "options": [
+        "Per KM",
+        "Per Trip",
+        "Per Tonne"
+      ]
+    },
+    {
+      "fieldname": "sb_fuel_index",
+      "label": "Fuel Surcharge Index",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "fuel_index_enabled",
+      "label": "Fuel Index Adjustment Enabled",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "baseline_fuel_price",
+      "label": "Baseline Fuel Price (Reference)",
+      "fieldtype": "Currency",
+      "depends_on": "eval:doc.fuel_index_enabled"
+    },
+    {
+      "fieldname": "column_break_fi1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "fuel_index_sensitivity_percent",
+      "label": "Rate Adjustment % per 1% Fuel Price Change",
+      "fieldtype": "Float",
+      "depends_on": "eval:doc.fuel_index_enabled"
+    },
+    {
+      "fieldname": "sb_tiers",
+      "label": "Contract Tiers",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "minimum_guaranteed_trips",
+      "label": "Minimum Guaranteed Trips (per month)",
+      "fieldtype": "Int"
+    },
+    {
+      "fieldname": "volume_discount_notes",
+      "label": "Volume Discount Notes",
+      "fieldtype": "Text"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": false,
+      "cancel": false,
+      "report": true,
+      "export": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Operations Manager",
+      "read": true,
+      "report": true,
+      "export": true
+    },
+    {
+      "role": "Haulage Dispatcher",
+      "read": true
+    },
+    {
+      "role": "Haulage Commercial Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Commercial Manager",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true
+    }
+  ],
+  "autoname": "series:RC-.YYYY.-.#####"
+}

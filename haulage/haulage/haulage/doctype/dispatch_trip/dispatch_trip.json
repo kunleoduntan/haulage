@@ -1,0 +1,575 @@
+{
+  "name": "Dispatch Trip",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": true,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "tab_dispatch",
+      "label": "Dispatch & Planning",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_order_assignment",
+      "label": "Order & Assignment",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "haulage_order",
+      "label": "Freight Order",
+      "fieldtype": "Link",
+      "in_list_view": true,
+      "options": "Freight Order"
+    },
+    {
+      "fieldname": "customer",
+      "label": "Client",
+      "fieldtype": "Data",
+      "in_list_view": true,
+      "description": "Source reference only (Customer).",
+      "fetch_from": "haulage_order.customer"
+    },
+    {
+      "fieldname": "haulage_contract",
+      "label": "Contract",
+      "fieldtype": "Link",
+      "options": "Fleet Service Agreement",
+      "fetch_from": "haulage_order.haulage_contract"
+    },
+    {
+      "fieldname": "column_break_assign1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "fleet_unit",
+      "label": "Fleet Unit",
+      "fieldtype": "Link",
+      "required": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "options": "Fleet Unit"
+    },
+    {
+      "fieldname": "trailer_unit",
+      "label": "Trailer (if applicable)",
+      "fieldtype": "Link",
+      "options": "Fleet Unit"
+    },
+    {
+      "fieldname": "dispatcher",
+      "label": "Dispatched By",
+      "fieldtype": "Data",
+      "description": "Source reference only (User)."
+    },
+    {
+      "fieldname": "sb_route_schedule",
+      "label": "Route & Schedule",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "route",
+      "label": "Route",
+      "fieldtype": "Link",
+      "options": "Route"
+    },
+    {
+      "fieldname": "pickup_point",
+      "label": "Pickup Point",
+      "fieldtype": "Data",
+      "fetch_from": "haulage_order.pickup_point"
+    },
+    {
+      "fieldname": "trip_type",
+      "label": "Trip Type",
+      "fieldtype": "Link",
+      "options": "Trip Type"
+    },
+    {
+      "fieldname": "column_break_route1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "planned_departure",
+      "label": "Planned Departure",
+      "fieldtype": "Datetime",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "planned_arrival",
+      "label": "Planned Arrival",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "trip_status",
+      "label": "Trip Status",
+      "fieldtype": "Select",
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "default": "Planned",
+      "options": [
+        "Planned",
+        "Dispatched",
+        "In Transit",
+        "Delivered",
+        "Closed",
+        "Cancelled"
+      ]
+    },
+    {
+      "fieldname": "sb_crew",
+      "label": "Trip Crew",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "trip_crew",
+      "label": "Crew (Driver, Co-Driver, Assistant, Escort, etc.)",
+      "fieldtype": "Table",
+      "options": "Trip Crew"
+    },
+    {
+      "fieldname": "tab_execution",
+      "label": "Execution",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_actuals",
+      "label": "Actual Timing & Distance",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "actual_departure",
+      "label": "Actual Departure",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "actual_arrival",
+      "label": "Actual Arrival",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "waiting_hours",
+      "label": "Waiting Hours",
+      "fieldtype": "Float"
+    },
+    {
+      "fieldname": "column_break_actuals1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "opening_odometer",
+      "label": "Opening Odometer",
+      "fieldtype": "Float"
+    },
+    {
+      "fieldname": "closing_odometer",
+      "label": "Closing Odometer",
+      "fieldtype": "Float"
+    },
+    {
+      "fieldname": "distance_km",
+      "label": "Distance Travelled (km)",
+      "fieldtype": "Float",
+      "read_only": true
+    },
+    {
+      "fieldname": "route_deviation_flag",
+      "label": "Route Deviation Detected",
+      "fieldtype": "Check",
+      "read_only": true,
+      "default": "0",
+      "hidden": true
+    },
+    {
+      "fieldname": "sb_fuel",
+      "label": "Fuel",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "fuel_responsibility",
+      "label": "Fuel Responsibility",
+      "fieldtype": "Select",
+      "options": [
+        "Company-Fueled",
+        "Client-Fueled",
+        "Shared"
+      ],
+      "fetch_from": "haulage_contract.default_fuel_responsibility"
+    },
+    {
+      "fieldname": "fuel_litres_issued",
+      "label": "Fuel Litres Issued — rolled up from Fuel Issue",
+      "fieldtype": "Float",
+      "read_only": true,
+      "hidden": true
+    },
+    {
+      "fieldname": "column_break_fuel1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "fuel_cost",
+      "label": "Fuel Cost (Company-Paid) — rolled up from Fuel Issue",
+      "fieldtype": "Currency",
+      "depends_on": "eval:['Company-Fueled','Shared'].includes(doc.fuel_responsibility)",
+      "read_only": true,
+      "hidden": true
+    },
+    {
+      "fieldname": "client_supplied_fuel_value",
+      "label": "Client-Supplied Fuel Value (Notional) — rolled up from Fuel Issue",
+      "fieldtype": "Currency",
+      "description": "Sourced from linked Fuel Issue records (issue_method = Client-Supplied). Posts as notional cost to Fleet Ledger and as a deduction line on the Client Payment Advice — see Fuel Issue, not Trip, for the actual posting.",
+      "depends_on": "eval:['Client-Fueled','Shared'].includes(doc.fuel_responsibility)",
+      "read_only": true,
+      "hidden": true
+    },
+    {
+      "fieldname": "tab_weighbridge",
+      "label": "Weighbridge & Compliance",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_weighbridge",
+      "label": "Weighbridge",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "weighbridge_ticket_number",
+      "label": "Weighbridge Ticket #",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "gross_weight_kg",
+      "label": "Gross Weight (kg)",
+      "fieldtype": "Float"
+    },
+    {
+      "fieldname": "column_break_wb1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "tare_weight_kg",
+      "label": "Tare Weight (kg)",
+      "fieldtype": "Float"
+    },
+    {
+      "fieldname": "net_weight_kg",
+      "label": "Net Weight (kg)",
+      "fieldtype": "Float",
+      "read_only": true
+    },
+    {
+      "fieldname": "axle_load_compliant",
+      "label": "Axle Load Compliant",
+      "fieldtype": "Check",
+      "default": "1",
+      "read_only": true,
+      "description": "Evaluated against the configured haulage load threshold when gross and tare weights are available."
+    },
+    {
+      "fieldname": "weighbridge_ticket_attachment",
+      "label": "Weighbridge Ticket Attachment",
+      "fieldtype": "Text",
+      "description": "Source evidence reference only."
+    },
+    {
+      "fieldname": "sb_port",
+      "label": "Port/Container Operations",
+      "fieldtype": "Section Break",
+      "description": "Applicable only for port-linked/container haulage trips"
+    },
+    {
+      "fieldname": "container_number",
+      "label": "Container Number",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "shipping_line",
+      "label": "Shipping Line",
+      "fieldtype": "Link",
+      "options": "Shipping Line"
+    },
+    {
+      "fieldname": "column_break_port1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "empty_return_deadline",
+      "label": "Empty Container Return Deadline",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "terminal_gate_in",
+      "label": "Terminal Gate-In",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "terminal_gate_out",
+      "label": "Terminal Gate-Out",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "tab_cargo_epod",
+      "label": "Cargo & Proof of Delivery",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_cargo",
+      "label": "Cargo",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "cargo_type",
+      "label": "Cargo Type",
+      "fieldtype": "Data",
+      "fetch_from": "haulage_order.cargo_type"
+    },
+    {
+      "fieldname": "cargo_quantity",
+      "label": "Cargo Quantity",
+      "fieldtype": "Float",
+      "fetch_from": "haulage_order.cargo_quantity"
+    },
+    {
+      "fieldname": "sb_epod",
+      "label": "Electronic Proof of Delivery",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "epod_photo",
+      "label": "Delivery Photo",
+      "fieldtype": "Text",
+      "description": "Source evidence reference only."
+    },
+    {
+      "fieldname": "consignee_signature",
+      "label": "Consignee Signature",
+      "fieldtype": "Text",
+      "description": "Source evidence reference only."
+    },
+    {
+      "fieldname": "column_break_epod1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "delivery_confirmation_otp",
+      "label": "Delivery Confirmation OTP",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "trip_sheet_signed_by_driver",
+      "label": "Trip Sheet Signed by Driver",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "damage_reported",
+      "label": "Damage Reported",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "damage_claim",
+      "label": "Damage Claim",
+      "fieldtype": "Link",
+      "depends_on": "eval:doc.damage_reported",
+      "options": "Damage Claim"
+    },
+    {
+      "fieldname": "tab_billing",
+      "label": "Billing & Surcharges",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_billing_trip",
+      "label": "Billing",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "billing_model",
+      "label": "Billing Model",
+      "fieldtype": "Link",
+      "description": "Defaults from Order/Contract, editable per Trip",
+      "options": "Billing Model",
+      "fetch_from": "haulage_order.billing_model"
+    },
+    {
+      "fieldname": "trip_revenue",
+      "label": "Trip Revenue",
+      "fieldtype": "Currency",
+      "read_only": true
+    },
+    {
+      "fieldname": "column_break_billing_trip1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "revenue_override",
+      "label": "Manual Revenue Override",
+      "fieldtype": "Check",
+      "default": "0",
+      "permlevel": 1
+    },
+    {
+      "fieldname": "revenue_override_amount",
+      "label": "Manual Revenue Amount",
+      "fieldtype": "Currency",
+      "depends_on": "eval:doc.revenue_override",
+      "mandatory_depends_on": "eval:doc.revenue_override",
+      "permlevel": 1
+    },
+    {
+      "fieldname": "revenue_override_reason",
+      "label": "Override Reason",
+      "fieldtype": "Text",
+      "depends_on": "eval:doc.revenue_override",
+      "permlevel": 1
+    },
+    {
+      "fieldname": "sb_surcharges",
+      "label": "Surcharges",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "surcharge_lines",
+      "label": "Surcharge Lines",
+      "fieldtype": "Table",
+      "options": "Surcharge Line"
+    },
+    {
+      "fieldname": "total_surcharge",
+      "label": "Total Surcharge",
+      "fieldtype": "Currency",
+      "read_only": true
+    },
+    {
+      "fieldname": "tab_dashboard",
+      "label": "Analytics Dashboard",
+      "fieldtype": "Tab Break"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": true,
+      "cancel": true,
+      "report": true,
+      "export": true,
+      "print": true,
+      "amend": true
+    },
+    {
+      "role": "Haulage Operations Manager",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true,
+      "submit": true,
+      "cancel": true,
+      "amend": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Dispatcher",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Fuel Officer",
+      "read": true
+    },
+    {
+      "role": "Haulage Telematics Officer",
+      "read": true
+    },
+    {
+      "role": "Haulage Compliance Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Commercial Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Commercial Manager",
+      "read": true,
+      "report": true,
+      "export": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Finance Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Executive Viewer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true,
+      "print": true
+    },
+    {
+      "role": "System Manager",
+      "permlevel": 1,
+      "read": true,
+      "write": true,
+      "create": true
+    },
+    {
+      "role": "Haulage Operations Manager",
+      "permlevel": 1,
+      "read": true,
+      "write": true,
+      "create": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "permlevel": 1,
+      "read": true
+    },
+    {
+      "role": "Haulage Finance Officer",
+      "permlevel": 1,
+      "read": true
+    },
+    {
+      "role": "Haulage Commercial Officer",
+      "permlevel": 1,
+      "read": true
+    }
+  ],
+  "autoname": "series:TRIP-.YYYY.-.#####"
+}

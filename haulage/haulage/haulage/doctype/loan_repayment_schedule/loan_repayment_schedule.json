@@ -1,0 +1,71 @@
+{
+  "name": "Loan Repayment Schedule",
+  "module": "Haulage",
+  "istable": true,
+  "is_submittable": false,
+  "track_changes": false,
+  "fields": [
+    {
+      "fieldname": "period_number",
+      "label": "Period #",
+      "fieldtype": "Int",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "due_date",
+      "label": "Due Date",
+      "fieldtype": "Date",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "column_break_lrs1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "principal_amount",
+      "label": "Principal",
+      "fieldtype": "Currency",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "interest_amount",
+      "label": "Interest",
+      "fieldtype": "Currency",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "total_amount",
+      "label": "Total Due",
+      "fieldtype": "Currency",
+      "read_only": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "column_break_lrs2",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "in_list_view": true,
+      "default": "Pending",
+      "options": [
+        "Pending",
+        "Posted to Units",
+        "Paid",
+        "Overdue"
+      ]
+    },
+    {
+      "fieldname": "payment_entry",
+      "label": "Payment Entry",
+      "fieldtype": "Data",
+      "description": "Source reference only (Payment Entry)."
+    }
+  ],
+  "permissions": []
+}

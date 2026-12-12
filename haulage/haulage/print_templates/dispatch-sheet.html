@@ -1,0 +1,28 @@
+<article class="hp">
+<header><p class="eyebrow">Haulage</p><h1>Dispatch Sheet</h1><p class="muted">{{ doc.name }}</p></header>
+{% if doc.docstatus == 2 %}<p class="status">Cancelled</p>{% elif doc.docstatus == 0 %}<p class="status">Draft</p>{% endif %}
+<table class="vp-head"><tbody>
+<tr><th>Freight order</th><td>{{ doc.haulage_order }}</td></tr>
+<tr><th>Fleet unit</th><td>{{ doc.fleet_unit }}</td></tr>
+<tr><th>Route</th><td>{{ doc.route }}</td></tr>
+<tr><th>Pickup point</th><td>{{ doc.pickup_point }}</td></tr>
+<tr><th>Cargo</th><td>{{ doc.cargo_type }}</td></tr>
+<tr><th>Quantity</th><td>{{ doc.cargo_quantity }}</td></tr>
+<tr><th>Planned departure</th><td>{{ doc.planned_departure }}</td></tr>
+<tr><th>Planned arrival</th><td>{{ doc.planned_arrival }}</td></tr>
+<tr><th>Actual departure</th><td>{{ doc.actual_departure }}</td></tr>
+<tr><th>Actual arrival</th><td>{{ doc.actual_arrival }}</td></tr>
+<tr><th>Distance (km)</th><td>{{ doc.distance_km }}</td></tr>
+<tr><th>Trip status</th><td>{{ doc.trip_status }}</td></tr>
+</tbody></table>
+{% if doc.trip_crew %}
+<h2>Trip crew</h2>
+<table><thead><tr><th>Personnel</th><th>Role</th><th>From</th><th>To</th></tr></thead>
+<tbody>
+{% for row in doc.trip_crew %}
+<tr><td>{{ row.personnel }}</td><td>{{ row.role }}</td><td>{{ row.from_datetime }}</td><td>{{ row.to_datetime }}</td></tr>
+{% endfor %}
+</tbody></table>
+{% endif %}
+{% if doc.approval_signatures %}<h2>Approval trail</h2><p>{{ doc.approval_signatures }}</p>{% endif %}
+</article>

@@ -1,0 +1,37 @@
+{
+  "name": "Haulage GPS Speed Review",
+  "module": "Haulage",
+  "type": "summary",
+  "ref_doctype": "GPS Ping",
+  "roles": [
+    "System Manager",
+    "Haulage Operations Manager",
+    "Haulage Telematics Officer",
+    "Haulage Compliance Officer",
+    "Haulage Auditor"
+  ],
+  "group_by": [
+    "fleet_unit",
+    "speed_assessment"
+  ],
+  "filters": [
+    {
+      "fieldname": "fleet_unit",
+      "fieldtype": "Link",
+      "options": "Fleet Unit"
+    },
+    {
+      "fieldname": "from_time",
+      "fieldtype": "Date",
+      "field": "ping_timestamp",
+      "op": ">="
+    }
+  ],
+  "measures": [
+    {
+      "fn": "count",
+      "alias": "ping_count",
+      "label": "Recorded Pings"
+    }
+  ]
+}

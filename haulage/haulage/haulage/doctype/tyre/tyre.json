@@ -1,0 +1,191 @@
+{
+  "name": "Tyre",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": false,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "sb_identity",
+      "label": "Tyre Details",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "tyre_serial",
+      "label": "Tyre Serial / Tag",
+      "fieldtype": "Data",
+      "required": true,
+      "unique": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "brand",
+      "label": "Brand",
+      "fieldtype": "Data",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "size",
+      "label": "Size",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "column_break_identity1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "default": "In Stock",
+      "options": [
+        "In Stock",
+        "In Use",
+        "Retreaded",
+        "Scrapped"
+      ]
+    },
+    {
+      "fieldname": "cost",
+      "label": "Cost",
+      "fieldtype": "Currency"
+    },
+    {
+      "fieldname": "vendor",
+      "label": "Vendor",
+      "fieldtype": "Data",
+      "description": "Source reference only (Supplier)."
+    },
+    {
+      "fieldname": "sb_assignment",
+      "label": "Current Assignment",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "fleet_unit",
+      "label": "Fleet Unit",
+      "fieldtype": "Link",
+      "depends_on": "eval:doc.status=='In Use'",
+      "in_list_view": true,
+      "options": "Fleet Unit"
+    },
+    {
+      "fieldname": "position",
+      "label": "Position",
+      "fieldtype": "Select",
+      "depends_on": "eval:doc.status=='In Use'",
+      "options": [
+        "Front-Left",
+        "Front-Right",
+        "Rear-Left-Outer",
+        "Rear-Left-Inner",
+        "Rear-Right-Outer",
+        "Rear-Right-Inner",
+        "Spare",
+        "Other"
+      ]
+    },
+    {
+      "fieldname": "column_break_assign1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "install_date",
+      "label": "Install Date",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "install_odometer",
+      "label": "Install Odometer (km)",
+      "fieldtype": "Float"
+    },
+    {
+      "fieldname": "sb_lifecycle",
+      "label": "Lifecycle",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "remove_date",
+      "label": "Remove Date",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "remove_odometer",
+      "label": "Remove Odometer (km)",
+      "fieldtype": "Float"
+    },
+    {
+      "fieldname": "km_covered",
+      "label": "KM Covered (this fitting)",
+      "fieldtype": "Float",
+      "read_only": true
+    },
+    {
+      "fieldname": "column_break_life1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "retread_count",
+      "label": "Retread Count",
+      "fieldtype": "Int",
+      "default": "0"
+    },
+    {
+      "fieldname": "total_km_lifetime",
+      "label": "Total KM (Lifetime, All Fittings)",
+      "fieldtype": "Float",
+      "read_only": true
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": false,
+      "cancel": false,
+      "report": true,
+      "export": true,
+      "print": true,
+      "import": true
+    },
+    {
+      "role": "Haulage Operations Manager",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Fleet Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Maintenance Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true
+    }
+  ],
+  "autoname": "field:tyre_serial",
+  "title_field": "tyre_serial"
+}

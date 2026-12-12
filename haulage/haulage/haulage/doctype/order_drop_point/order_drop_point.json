@@ -1,0 +1,64 @@
+{
+  "name": "Order Drop Point",
+  "module": "Haulage",
+  "istable": true,
+  "is_submittable": false,
+  "track_changes": false,
+  "fields": [
+    {
+      "fieldname": "sequence",
+      "label": "Seq",
+      "fieldtype": "Int",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "consignee",
+      "label": "Consignee",
+      "fieldtype": "Link",
+      "required": true,
+      "in_list_view": true,
+      "options": "Consignee"
+    },
+    {
+      "fieldname": "delivery_address",
+      "label": "Delivery Address",
+      "fieldtype": "Text",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "column_break_odp1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "cargo_quantity",
+      "label": "Cargo Qty for this Drop",
+      "fieldtype": "Float",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "expected_arrival",
+      "label": "Expected Arrival",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "actual_arrival",
+      "label": "Actual Arrival",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "drop_status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "in_list_view": true,
+      "default": "Pending",
+      "options": [
+        "Pending",
+        "Delivered",
+        "Partially Delivered",
+        "Rejected"
+      ]
+    }
+  ],
+  "permissions": []
+}

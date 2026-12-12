@@ -1,0 +1,84 @@
+{
+  "name": "Shipping Line",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": false,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "sb_main",
+      "label": "Shipping Line Details",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "shipping_line_name",
+      "label": "Shipping Line Name",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "contact_person",
+      "label": "Contact Person",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "column_break_main1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "phone",
+      "label": "Phone",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "default_free_days",
+      "label": "Default Free Days (before demurrage)",
+      "fieldtype": "Int"
+    },
+    {
+      "fieldname": "demurrage_rate_per_day",
+      "label": "Demurrage Rate per Day",
+      "fieldtype": "Currency"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": false,
+      "cancel": false,
+      "report": true,
+      "export": true,
+      "print": true,
+      "import": true
+    },
+    {
+      "role": "Haulage Operations Manager",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Dispatcher",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true
+    }
+  ],
+  "autoname": "field:shipping_line_name",
+  "title_field": "shipping_line_name"
+}

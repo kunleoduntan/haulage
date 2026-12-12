@@ -1,0 +1,341 @@
+{
+  "name": "Fleet Maintenance Job",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": true,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "tab_job",
+      "label": "Job Details",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_job",
+      "label": "Job",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "title",
+      "label": "Title",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "fleet_unit",
+      "label": "Fleet Unit",
+      "fieldtype": "Link",
+      "required": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "options": "Fleet Unit"
+    },
+    {
+      "fieldname": "work_type",
+      "label": "Work Type",
+      "fieldtype": "Select",
+      "required": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "options": [
+        "Preventive",
+        "Corrective",
+        "Emergency"
+      ]
+    },
+    {
+      "fieldname": "column_break_job1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "priority",
+      "label": "Priority",
+      "fieldtype": "Select",
+      "in_list_view": true,
+      "default": "Medium",
+      "options": [
+        "Low",
+        "Medium",
+        "High",
+        "Urgent"
+      ]
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "default": "Open",
+      "options": [
+        "Open",
+        "In Progress",
+        "Completed",
+        "Cancelled"
+      ]
+    },
+    {
+      "fieldname": "technician",
+      "label": "Technician (Internal)",
+      "fieldtype": "Link",
+      "in_list_view": true,
+      "options": "Personnel"
+    },
+    {
+      "fieldname": "vendor",
+      "label": "Vendor (External Workshop)",
+      "fieldtype": "Data",
+      "description": "Source reference only (Supplier)."
+    },
+    {
+      "fieldname": "sb_dates",
+      "label": "Dates",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "reported_date",
+      "label": "Reported Date",
+      "fieldtype": "Date",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "start_date",
+      "label": "Start Date",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "column_break_dates1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "completion_date",
+      "label": "Completion Date",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "downtime_hours",
+      "label": "Downtime Hours",
+      "fieldtype": "Float",
+      "description": "Auto-computed from Start Date to Completion Date once both are set",
+      "read_only": true
+    },
+    {
+      "fieldname": "sb_odometer",
+      "label": "Odometer & Next Service",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "odometer_at_service",
+      "label": "Odometer at Service (km)",
+      "fieldtype": "Float"
+    },
+    {
+      "fieldname": "column_break_odo1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "next_service_due_km",
+      "label": "Next Service Due (km)",
+      "fieldtype": "Float"
+    },
+    {
+      "fieldname": "next_service_due_date",
+      "label": "Next Service Due Date",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "tab_cost",
+      "label": "Cost & Parts",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_parts",
+      "label": "Parts Used",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "warehouse",
+      "label": "Issue From Warehouse",
+      "fieldtype": "Data",
+      "description": "Source reference only (Warehouse)."
+    },
+    {
+      "fieldname": "column_break_parts1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "stock_entry",
+      "label": "Stock Entry",
+      "fieldtype": "Data",
+      "read_only": true,
+      "description": "Source reference only (Stock Entry).",
+      "hidden": true,
+      "required": false
+    },
+    {
+      "fieldname": "parts_used",
+      "label": "Parts Used",
+      "fieldtype": "Table",
+      "options": "Parts Used Line"
+    },
+    {
+      "fieldname": "parts_cost",
+      "label": "Parts Cost",
+      "fieldtype": "Currency",
+      "read_only": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "sb_labour",
+      "label": "Labour",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "labour_hours",
+      "label": "Labour Hours",
+      "fieldtype": "Float"
+    },
+    {
+      "fieldname": "labour_rate",
+      "label": "Labour Rate (per hour)",
+      "fieldtype": "Currency"
+    },
+    {
+      "fieldname": "column_break_labour1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "labour_cost",
+      "label": "Labour Cost",
+      "fieldtype": "Currency",
+      "read_only": true
+    },
+    {
+      "fieldname": "total_cost",
+      "label": "Total Cost (Parts + Labour)",
+      "fieldtype": "Currency",
+      "read_only": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "sb_warranty",
+      "label": "Warranty",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "warranty_claim",
+      "label": "Warranty Claim",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "warranty_reference",
+      "label": "Warranty Reference",
+      "fieldtype": "Data",
+      "depends_on": "eval:doc.warranty_claim"
+    },
+    {
+      "fieldname": "tab_notes",
+      "label": "Notes",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "remarks",
+      "label": "Remarks",
+      "fieldtype": "Text"
+    },
+    {
+      "fieldname": "posted_to_fleet_ledger",
+      "label": "Posted to Fleet Ledger",
+      "fieldtype": "Check",
+      "read_only": true,
+      "default": "0",
+      "hidden": true,
+      "required": false
+    },
+    {
+      "fieldname": "fleet_ledger_entry",
+      "label": "Fleet Ledger Entry (Cash-Payable Portion)",
+      "fieldtype": "Link",
+      "description": "Labour + non-stock parts — this is the entry the Make Payment button settles",
+      "read_only": true,
+      "options": "Fleet Ledger Entry",
+      "hidden": true,
+      "required": false
+    },
+    {
+      "fieldname": "stock_consumption_ledger_entry",
+      "label": "Fleet Ledger Entry (Stock-Tracked Parts)",
+      "fieldtype": "Link",
+      "description": "Cost of stock-tracked parts issued via the Stock Entry above — already marked paid, since the cash was spent at original purchase, not now",
+      "read_only": true,
+      "options": "Fleet Ledger Entry",
+      "hidden": true,
+      "required": false
+    },
+    {
+      "fieldname": "service_category",
+      "label": "Service Category",
+      "fieldtype": "Link",
+      "options": "Fleet Service Category",
+      "in_standard_filter": true
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": true,
+      "cancel": true,
+      "report": true,
+      "export": true,
+      "print": true,
+      "amend": true
+    },
+    {
+      "role": "Haulage Operations Manager",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true,
+      "submit": true,
+      "cancel": true,
+      "amend": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Maintenance Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Finance Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "print": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true,
+      "print": true
+    }
+  ],
+  "autoname": "series:MWO-.YYYY.-.#####"
+}

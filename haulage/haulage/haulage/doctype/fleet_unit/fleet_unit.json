@@ -1,0 +1,459 @@
+{
+  "name": "Fleet Unit",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": false,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "tab_details",
+      "label": "Unit Details",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_identification",
+      "label": "Identification",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "unit_type",
+      "label": "Unit Type",
+      "fieldtype": "Select",
+      "required": true,
+      "in_list_view": true,
+      "options": [
+        "Truck",
+        "Trailer",
+        "Tanker",
+        "Flatbed",
+        "Van",
+        "Bus",
+        "Other"
+      ]
+    },
+    {
+      "fieldname": "unit_number",
+      "label": "Unit Number",
+      "fieldtype": "Data",
+      "required": true,
+      "unique": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "plate_number",
+      "label": "Plate Number",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "vin",
+      "label": "VIN",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "column_break_id1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "engine_number",
+      "label": "Engine Number",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "chassis_number",
+      "label": "Chassis Number",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "make",
+      "label": "Make",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "model",
+      "label": "Model",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "year_of_manufacture",
+      "label": "Year of Manufacture",
+      "fieldtype": "Int"
+    },
+    {
+      "fieldname": "sb_status",
+      "label": "Status & Assignment",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "default": "Active",
+      "options": [
+        "Active",
+        "On Trip",
+        "Maintenance",
+        "Accident",
+        "Parked",
+        "Out of Service"
+      ]
+    },
+    {
+      "fieldname": "ownership_type",
+      "label": "Ownership Type",
+      "fieldtype": "Select",
+      "required": true,
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "options": [
+        "Owned",
+        "Leased",
+        "Third-Party Partner",
+        "Financed"
+      ]
+    },
+    {
+      "fieldname": "column_break_status1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "assigned_customer",
+      "label": "Assigned Client",
+      "fieldtype": "Data",
+      "in_list_view": true,
+      "description": "Source reference only (Customer)."
+    },
+    {
+      "fieldname": "assigned_contract",
+      "label": "Assigned Contract",
+      "fieldtype": "Link",
+      "options": "Fleet Service Agreement"
+    },
+    {
+      "fieldname": "assigned_driver",
+      "label": "Default Driver",
+      "fieldtype": "Link",
+      "options": "Personnel"
+    },
+    {
+      "fieldname": "sb_odometer",
+      "label": "Odometer & Usage",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "current_odometer",
+      "label": "Current Odometer (km)",
+      "fieldtype": "Float"
+    },
+    {
+      "fieldname": "engine_hours",
+      "label": "Engine Hours",
+      "fieldtype": "Float"
+    },
+    {
+      "fieldname": "column_break_odo1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "axle_configuration",
+      "label": "Axle Configuration",
+      "fieldtype": "Select",
+      "options": [
+        "2-Axle",
+        "3-Axle",
+        "4-Axle",
+        "5-Axle",
+        "6-Axle",
+        "Other"
+      ]
+    },
+    {
+      "fieldname": "gps_device_id",
+      "label": "GPS/Telematics Device ID",
+      "fieldtype": "Data",
+      "description": "Must match the device/vehicle identifier the telematics provider sends in each ping \u2014 used to resolve incoming pings to this unit"
+    },
+    {
+      "fieldname": "tab_tracking",
+      "label": "Live Tracking",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_live_position",
+      "label": "Last Known Position",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "last_known_latitude",
+      "label": "Latitude",
+      "fieldtype": "Float",
+      "read_only": true
+    },
+    {
+      "fieldname": "last_known_longitude",
+      "label": "Longitude",
+      "fieldtype": "Float",
+      "read_only": true
+    },
+    {
+      "fieldname": "last_known_speed_kmh",
+      "label": "Speed (km/h)",
+      "fieldtype": "Float",
+      "read_only": true
+    },
+    {
+      "fieldname": "column_break_tracking1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "ignition_status",
+      "label": "Ignition Status",
+      "fieldtype": "Select",
+      "read_only": true,
+      "options": [
+        "On",
+        "Off",
+        "Unknown"
+      ]
+    },
+    {
+      "fieldname": "last_ping_at",
+      "label": "Last Ping At",
+      "fieldtype": "Datetime",
+      "description": "If this is stale (no recent ping), the device may be offline \u2014 see GPS Alert 'Device Offline'",
+      "read_only": true
+    },
+    {
+      "fieldname": "tab_financing",
+      "label": "Ownership & Financing",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_acquisition",
+      "label": "Acquisition",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "acquisition_date",
+      "label": "Acquisition Date",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "purchase_cost",
+      "label": "Purchase/Acquisition Cost",
+      "fieldtype": "Currency"
+    },
+    {
+      "fieldname": "current_value",
+      "label": "Current Value",
+      "fieldtype": "Currency"
+    },
+    {
+      "fieldname": "column_break_fin1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "financing_facility",
+      "label": "Fleet Financing Facility",
+      "fieldtype": "Link",
+      "depends_on": "eval:doc.ownership_type=='Financed'",
+      "options": "Fleet Financing Facility"
+    },
+    {
+      "fieldname": "loan_apportionment_percent",
+      "label": "Loan Apportionment %",
+      "fieldtype": "Float",
+      "depends_on": "eval:doc.ownership_type=='Financed'"
+    },
+    {
+      "fieldname": "outstanding_loan_balance",
+      "label": "Outstanding Loan Balance",
+      "fieldtype": "Currency",
+      "depends_on": "eval:doc.ownership_type=='Financed'",
+      "read_only": true
+    },
+    {
+      "fieldname": "sb_owner_settlement",
+      "label": "Owner / Third-Party Settlement",
+      "fieldtype": "Section Break",
+      "depends_on": "eval:doc.ownership_type=='Leased' || doc.ownership_type=='Third-Party Partner'"
+    },
+    {
+      "fieldname": "vehicle_owner",
+      "label": "Vehicle Owner / Partner",
+      "fieldtype": "Data",
+      "description": "Source reference only (Supplier)."
+    },
+    {
+      "fieldname": "revenue_share_percent",
+      "label": "Revenue Share % (to Owner)",
+      "fieldtype": "Float"
+    },
+    {
+      "fieldname": "tab_compliance",
+      "label": "Compliance",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_insurance",
+      "label": "Insurance & Licensing",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "insurance_provider",
+      "label": "Insurance Provider",
+      "fieldtype": "Data",
+      "description": "Source reference only (Supplier)."
+    },
+    {
+      "fieldname": "insurance_expiry",
+      "label": "Insurance Expiry",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "column_break_comp1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "road_worthiness_expiry",
+      "label": "Road Worthiness Expiry",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "vehicle_license_expiry",
+      "label": "Vehicle License Expiry",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "last_inspection_date",
+      "label": "Last Inspection Date",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "sb_maintenance_schedule",
+      "label": "Maintenance Schedule",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "last_service_date",
+      "label": "Last Service Date",
+      "fieldtype": "Date",
+      "read_only": true
+    },
+    {
+      "fieldname": "last_service_odometer",
+      "label": "Last Service Odometer (km)",
+      "fieldtype": "Float",
+      "read_only": true
+    },
+    {
+      "fieldname": "column_break_maint_sched1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "next_service_due_km",
+      "label": "Next Service Due (km)",
+      "fieldtype": "Float",
+      "read_only": true
+    },
+    {
+      "fieldname": "next_service_due_date",
+      "label": "Next Service Due Date",
+      "fieldtype": "Date",
+      "read_only": true
+    },
+    {
+      "fieldname": "tab_dashboard",
+      "label": "Analytics Dashboard",
+      "fieldtype": "Tab Break"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": false,
+      "cancel": false,
+      "report": true,
+      "export": true,
+      "print": true,
+      "import": true
+    },
+    {
+      "role": "Haulage Operations Manager",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Dispatcher",
+      "read": true
+    },
+    {
+      "role": "Haulage Fleet Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Maintenance Officer",
+      "read": true
+    },
+    {
+      "role": "Haulage Fuel Officer",
+      "read": true
+    },
+    {
+      "role": "Haulage Telematics Officer",
+      "read": true
+    },
+    {
+      "role": "Haulage Compliance Officer",
+      "read": true,
+      "report": true,
+      "export": true
+    },
+    {
+      "role": "Haulage Commercial Officer",
+      "read": true
+    },
+    {
+      "role": "Haulage Commercial Manager",
+      "read": true
+    },
+    {
+      "role": "Haulage Finance Officer",
+      "read": true
+    },
+    {
+      "role": "Haulage Executive Viewer",
+      "read": true,
+      "report": true,
+      "export": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true
+    }
+  ],
+  "autoname": "field:unit_number",
+  "title_field": "unit_number"
+}

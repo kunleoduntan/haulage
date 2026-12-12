@@ -1,0 +1,73 @@
+{
+  "name": "Trip Crew",
+  "module": "Haulage",
+  "istable": true,
+  "is_submittable": false,
+  "track_changes": false,
+  "fields": [
+    {
+      "fieldname": "personnel",
+      "label": "Personnel",
+      "fieldtype": "Link",
+      "required": true,
+      "in_list_view": true,
+      "options": "Personnel"
+    },
+    {
+      "fieldname": "role",
+      "label": "Role",
+      "fieldtype": "Select",
+      "required": true,
+      "in_list_view": true,
+      "options": [
+        "Primary Driver",
+        "Co-Driver (Relief)",
+        "Driver Assistant",
+        "Escort/Security",
+        "Loader",
+        "Supervisor",
+        "Other"
+      ]
+    },
+    {
+      "fieldname": "column_break_ct1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "from_datetime",
+      "label": "From",
+      "fieldtype": "Datetime",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "to_datetime",
+      "label": "To",
+      "fieldtype": "Datetime",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "column_break_ct2",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "allowance_amount",
+      "label": "Allowance Amount",
+      "fieldtype": "Currency",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "allowance_retired",
+      "label": "Retired?",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "remarks",
+      "label": "Remarks",
+      "fieldtype": "Text"
+    }
+  ],
+  "permissions": []
+}

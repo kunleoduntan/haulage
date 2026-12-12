@@ -1,0 +1,262 @@
+{
+  "name": "Damage Claim",
+  "module": "Haulage",
+  "istable": false,
+  "is_submittable": true,
+  "track_changes": true,
+  "fields": [
+    {
+      "fieldname": "tab_claim",
+      "label": "Claim",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_reference",
+      "label": "Reference",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "trip",
+      "label": "Trip",
+      "fieldtype": "Link",
+      "required": true,
+      "in_list_view": true,
+      "options": "Dispatch Trip"
+    },
+    {
+      "fieldname": "fleet_unit",
+      "label": "Fleet Unit",
+      "fieldtype": "Link",
+      "in_list_view": true,
+      "options": "Fleet Unit",
+      "fetch_from": "trip.fleet_unit"
+    },
+    {
+      "fieldname": "customer",
+      "label": "Client",
+      "fieldtype": "Data",
+      "in_list_view": true,
+      "description": "Source reference only (Customer).",
+      "fetch_from": "trip.customer"
+    },
+    {
+      "fieldname": "column_break_ref1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "report_date",
+      "label": "Report Date",
+      "fieldtype": "Date",
+      "required": true
+    },
+    {
+      "fieldname": "cargo_description",
+      "label": "Cargo/Consignment Description",
+      "fieldtype": "Text"
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "in_list_view": true,
+      "in_standard_filter": true,
+      "default": "Reported",
+      "options": [
+        "Reported",
+        "Under Investigation",
+        "Valued",
+        "Approved",
+        "Disputed",
+        "Settled",
+        "Rejected"
+      ]
+    },
+    {
+      "fieldname": "sb_details",
+      "label": "Incident Details",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "damage_description",
+      "label": "Damage Description",
+      "fieldtype": "Text",
+      "required": true
+    },
+    {
+      "fieldname": "evidence_photos",
+      "label": "Evidence Photo(s)",
+      "fieldtype": "Text",
+      "description": "Source evidence reference only."
+    },
+    {
+      "fieldname": "column_break_details1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "reported_by",
+      "label": "Reported By",
+      "fieldtype": "Data",
+      "description": "Source reference only (User)."
+    },
+    {
+      "fieldname": "investigation_notes",
+      "label": "Investigation Notes",
+      "fieldtype": "Text"
+    },
+    {
+      "fieldname": "tab_valuation",
+      "label": "Valuation & Approval",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_valuation",
+      "label": "Valuation",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "claimed_value",
+      "label": "Client-Claimed Value",
+      "fieldtype": "Currency"
+    },
+    {
+      "fieldname": "assessed_value",
+      "label": "Assessed Value",
+      "fieldtype": "Currency"
+    },
+    {
+      "fieldname": "column_break_val1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "approved_value",
+      "label": "Approved Deduction Value",
+      "fieldtype": "Currency"
+    },
+    {
+      "fieldname": "approved_by",
+      "label": "Approved By",
+      "fieldtype": "Data",
+      "description": "Source reference only (User)."
+    },
+    {
+      "fieldname": "sb_escalation",
+      "label": "Insurance Escalation",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "escalate_to_insurance",
+      "label": "Escalate to Insurance Claim",
+      "fieldtype": "Check",
+      "description": "Auto-suggested when Approved Value exceeds configured threshold",
+      "default": "0"
+    },
+    {
+      "fieldname": "insurance_claim_reference",
+      "label": "Insurance Claim Reference",
+      "fieldtype": "Data",
+      "depends_on": "eval:doc.escalate_to_insurance"
+    },
+    {
+      "fieldname": "tab_posting",
+      "label": "Posting",
+      "fieldtype": "Tab Break"
+    },
+    {
+      "fieldname": "sb_posting",
+      "label": "Posting Status",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "posted_to_fleet_ledger",
+      "label": "Posted to Fleet Ledger",
+      "fieldtype": "Check",
+      "read_only": true,
+      "default": "0",
+      "hidden": true,
+      "required": false
+    },
+    {
+      "fieldname": "fleet_ledger_entry",
+      "label": "Fleet Ledger Entry",
+      "fieldtype": "Link",
+      "read_only": true,
+      "options": "Fleet Ledger Entry",
+      "hidden": true,
+      "required": false
+    },
+    {
+      "fieldname": "column_break_post1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "posted_to_client_payment_advice",
+      "label": "Posted to Client Payment Advice",
+      "fieldtype": "Check",
+      "read_only": true,
+      "default": "0",
+      "hidden": true,
+      "required": false
+    },
+    {
+      "fieldname": "client_payment_advice",
+      "label": "Client Payment Advice",
+      "fieldtype": "Link",
+      "read_only": true,
+      "options": "Client Payment Advice",
+      "hidden": true,
+      "required": false
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": true,
+      "create": true,
+      "write": true,
+      "submit": true,
+      "cancel": true,
+      "report": true,
+      "export": true,
+      "print": true,
+      "amend": true
+    },
+    {
+      "role": "Haulage Operations Manager",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true,
+      "submit": true,
+      "cancel": true,
+      "amend": true
+    },
+    {
+      "role": "Haulage Dispatcher",
+      "read": true
+    },
+    {
+      "role": "Haulage Compliance Officer",
+      "read": true,
+      "report": true,
+      "export": true,
+      "create": true,
+      "write": true
+    },
+    {
+      "role": "Haulage Finance Officer",
+      "read": true
+    },
+    {
+      "role": "Haulage Auditor",
+      "read": true,
+      "report": true,
+      "export": true
+    }
+  ],
+  "autoname": "series:DMG-.YYYY.-.#####"
+}

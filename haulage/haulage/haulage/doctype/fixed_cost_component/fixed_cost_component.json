@@ -1,0 +1,59 @@
+{
+  "name": "Fixed Cost Component",
+  "module": "Haulage",
+  "istable": true,
+  "is_submittable": false,
+  "track_changes": false,
+  "fields": [
+    {
+      "fieldname": "component_type",
+      "label": "Component Type",
+      "fieldtype": "Select",
+      "required": true,
+      "in_list_view": true,
+      "options": [
+        "Loan Principal & Interest",
+        "Management/Admin Fee",
+        "Insurance Apportionment",
+        "Tracking/GPS Subscription",
+        "Other"
+      ]
+    },
+    {
+      "fieldname": "description",
+      "label": "Description",
+      "fieldtype": "Data",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "column_break_fcc1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "source",
+      "label": "Source",
+      "fieldtype": "Select",
+      "in_list_view": true,
+      "default": "Manual Entry",
+      "options": [
+        "Auto (from Financing Facility)",
+        "Manual Entry"
+      ]
+    },
+    {
+      "fieldname": "amount",
+      "label": "Monthly Amount",
+      "fieldtype": "Currency",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "is_recharge_only",
+      "label": "Recharge Only (no margin)",
+      "fieldtype": "Check",
+      "default": "1"
+    }
+  ],
+  "permissions": []
+}

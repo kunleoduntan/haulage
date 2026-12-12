@@ -1,0 +1,17 @@
+<article class="hp">
+<header><p class="eyebrow">Haulage</p><h1>Fuel Issue Ticket</h1><p class="muted">{{ doc.name }}</p></header>
+{% if doc.docstatus == 2 %}<p class="status">Cancelled</p>{% elif doc.docstatus == 0 %}<p class="status">Draft</p>{% endif %}
+<table class="vp-head"><tbody>
+<tr><th>Fleet unit</th><td>{{ doc.fleet_unit }}</td></tr>
+<tr><th>Trip</th><td>{{ doc.trip }}</td></tr>
+<tr><th>Issued on</th><td>{{ doc.issue_date }}</td></tr>
+<tr><th>Fuel type</th><td>{{ doc.fuel_type }}</td></tr>
+<tr><th>Issue method</th><td>{{ doc.issue_method }}</td></tr>
+<tr><th>Litres issued</th><td>{{ doc.litres_issued }}</td></tr>
+<tr><th>Rate per litre</th><td>{{ doc.rate_per_litre }}</td></tr>
+<tr><th>Recorded cost</th><td>{{ doc.total_cost }}</td></tr>
+<tr><th>Odometer</th><td>{{ doc.odometer_reading }}</td></tr>
+<tr><th>Remarks</th><td>{{ doc.remarks }}</td></tr>
+</tbody></table>
+{% if doc.approval_signatures %}<h2>Approval trail</h2><p>{{ doc.approval_signatures }}</p>{% endif %}
+</article>

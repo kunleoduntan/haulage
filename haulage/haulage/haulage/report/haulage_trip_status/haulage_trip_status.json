@@ -1,0 +1,34 @@
+{
+  "name": "Haulage Trip Status",
+  "module": "Haulage",
+  "type": "summary",
+  "ref_doctype": "Dispatch Trip",
+  "roles": [
+    "System Manager",
+    "Haulage Operations Manager",
+    "Haulage Dispatcher",
+    "Haulage Compliance Officer",
+    "Haulage Commercial Officer",
+    "Haulage Commercial Manager",
+    "Haulage Finance Officer",
+    "Haulage Executive Viewer",
+    "Haulage Auditor"
+  ],
+  "group_by": [
+    "trip_status"
+  ],
+  "measures": [
+    {
+      "fn": "count",
+      "alias": "record_count",
+      "label": "Records",
+      "where": [
+        [
+          "docstatus",
+          "!=",
+          2
+        ]
+      ]
+    }
+  ]
+}

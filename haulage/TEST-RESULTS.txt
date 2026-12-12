@@ -1,0 +1,150 @@
+Haulage 0.1.0a1 — staging verification
+Framework tested: Velora 1.20.0rc7 from Velora-1.20.0-rc7-audit-fixes (2).zip
+
+Executed
+- Velora CLI installed the app on a fresh SQLite development site.
+- Metadata exposed 36 DocTypes, including 11 child tables.
+- SQLite smoke verified trip odometer and load validation, per-kilometre
+  calculations, child surcharge, operational submission, fuel anomaly,
+  maintenance line and header totals, advice variance, and the financial
+  submission guard.
+- Native fuel report separated company and client fuel, excluded a cancelled
+  amount, and generated an XLSX. All five report definitions executed.
+- Three JavaScript previews passed Node harness checks with Velora's calculation
+  helpers. The test exercised a child-table event and the submitted-form guard.
+- Registry co-load passed with VeloraERP, ProjectOne, Velora Admin, EnergyOne
+  and LogistiERP in the same metadata registry.
+- Wheel build succeeded and included 36 DocType schemas and 3 form scripts.
+
+Pending
+- PostgreSQL, browser Desk, deployment upgrade, workflow/role configuration,
+  legacy transactional data migration and live VeloraERP posting, stock and
+  settlement. Metadata co-load establishes loadability only.
+
+Haulage 0.1.0a2 — combined batches
+- Executed all a1 SQLite smoke scenarios against a2.
+- Verified interest-bearing and zero-rate schedules, month-end anchoring,
+  principal reconciliation, exact frequency validation and the paid-row guard.
+- Verified monthly billing totals, calendar cutoff, cancelled-trip exclusion,
+  missing odometer rejection and operational-only submission control.
+- Verified GPS range checks, speed classification and native report execution.
+- Verified freight order inheritance and conflicting customer rejection.
+- Verified CLI migration from a1 on SQLite and separate data for two SQLite
+  development sites using the same fleet-unit identifier.
+- Browser, PostgreSQL and live ERP postings remain pending.
+
+Haulage 0.1.0a3 — DocType naming correction
+- Compared all 37 Haulage DocTypes and their Velora SQL table identifiers
+  against 343 DocTypes from VeloraERP 2.106.34. No collisions found.
+- Loaded Haulage and the referenced VeloraERP, ProjectOne, Velora Admin,
+  EnergyOne and LogistiERP metadata together on Velora 1.20.0rc7.
+- Executed standalone SQLite smoke checks under the new names.
+- Upgraded an a2 SQLite site using Velora migrate and ran migrate again.
+  Verified submitted trip IDs, fuel/trip and order/depot links, surcharge
+  and maintenance child associations, and the singleton settings value.
+- Form scripts passed JavaScript syntax checks.
+- PostgreSQL and browser qualification were outside these executed checks.
+
+Haulage 0.1.0a4 — fleet exception review
+- SQLite regression passed for the existing operational and finance-preparation flows.
+- Verified opt-in overspeed alert creation, threshold boundary, evidence protection,
+  authenticated acknowledgement and removal from the open queue.
+- Verified compliance report expired and upcoming classification, record drill-down,
+  exclusion of later expiry dates and XLSX output.
+- Velora CLI upgraded a3 to a4 on SQLite and repeated migration successfully.
+  The existing speed threshold survived and automatic alerts remained off by default.
+- PostgreSQL, browser Desk, live GPS ingestion and scheduled notifications are pending.
+
+Haulage 0.1.0a5 — print, reporting and Update Centre
+- Rendered all five native HTML print formats with SQLite fixture records.
+  Verified cancellation marking and that re-running registration preserves edits.
+- Verified Dispatch Performance date and fleet-unit filters, late arrival,
+  cancelled-trip exclusion, and XLSX generation.
+- Ran the existing SQLite application regression suite.
+- Ran Velora 1.20.0rc7's real detached Update Centre worker against a
+  wheel-managed a4 SQLite site. It detected the a5 wheel, enabled maintenance,
+  installed the wheel, backed up and upgraded the database, registered five
+  native print formats, and turned maintenance off. A rescan showed no update.
+- Production service restart, browser print rendering and PostgreSQL were
+  outside these executed checks.
+
+Haulage 0.1.0a6 — company presets and update
+- Standalone SQLite regression passed, including idempotent presets, retention of
+  an existing master and the optional ERP boundary.
+- Integrated with VeloraERP 2.106.34 and ProjectOne on SQLite. Used the native
+  ERP seed to load its standard chart. Verified preview, a conflicting code
+  aborting the operation, creation of eight missing accounts, preservation of
+  the four matching standard accounts, repeat application and zero GL changes.
+- Background Update Centre worker detected a staged a6 wheel and upgraded two
+  wheel-managed a5 SQLite sites. Verified backups, per-company preset seeding,
+  preservation of a locally edited Trip Type, clean rescan, and execution of
+  a configured restart hook using a local marker command.
+- PostgreSQL, browser operation and production service restart remain pending.
+
+Haulage 0.1.0a7 — access and chart settings
+- Verified all 13 company-local roles register without duplicating existing roles.
+- Verified non-Administrator System Manager read/report/export/print rights on
+  every Haulage parent DocType and access to every Haulage report.
+- Verified dispatcher preparation but no submission, settings access or
+  protected revenue override; operations manager submission; telematics capture
+  using operational defaults; and audit/executive read-only boundaries.
+- Verified chart preview and apply through Fleet Operations Settings with an
+  actual non-Administrator System Manager in VeloraERP 2.106.34 on SQLite.
+  Conflict handling, repeated application and zero ledger changes passed.
+- Verified background Update Centre upgrade from a6 preserving a locally
+  deactivated role and fresh standalone installation without VeloraERP.
+- PostgreSQL, browser and production service restart remain pending.
+
+Haulage 0.1.0a8 — qualification candidate
+- Fresh standalone PostgreSQL 16.2 wheel installation seeded operating masters,
+  role definitions, and print formats and applied the dispatch indexes.
+- The PostgreSQL Update Centre worker upgraded a7 to a8. Restored its actual
+  pre-upgrade pg_dump into a separate database, reran migration and verified
+  recovered data, version stamp and both reporting indexes.
+- SQLite and PostgreSQL operational and role suites passed. PostgreSQL chart
+  setup passed with VeloraERP 2.106.34 and ProjectOne.
+- Eight concurrent PostgreSQL inserts generated unique trip identifiers.
+  A stale save was refused without overwriting the current record.
+- PostgreSQL volume check with 20,000 synthetic trips returned 1,200 active
+  rows for the requested dates. One measured run took 0.074 s for the report
+  and 0.116 s for XLSX on the test executor.
+- Platform password sessions in a separate SQLite test passed company isolation
+  and permission checks. Chromium 158 passed the developer-mode Desk hub, trip
+  Print picker, print preview and browser PDF checks. The HTTP suite verified
+  authorization, server PDF output and Excel export.
+- Target service restart, live data migration, ERP transaction posting and
+  settlements, and live telematics remain outside the qualified scope.
+
+Haulage 0.1.0a9 — final delivery and master import rehearsal
+- Verified the a9 wheel through the PostgreSQL 16.2 Update Centre worker from a8.
+  The worker installed the new wheel and the update scan reported no newer file.
+- Imported one synthetic record via Excel for each of nine starter masters on
+  SQLite and PostgreSQL. Verified dry-run rollback, original IDs, personnel and
+  fleet links, and atomic rollback for a file with an invalid link.
+- Verified a non-Administrator System Manager can run master import and a Fleet
+  Officer cannot run these import actions. Migrated no customer records.
+- Re-ran operational, access and password-session company isolation suites
+  against the installed a9 wheel on SQLite.
+- The separate master kit contains blank templates, load order and a
+  reconciliation worksheet. Historical transactions and attachment migration
+  still require a company export and an agreed reconciliation.
+
+Haulage 0.1.0a10 — package and app identity
+- Verified fresh installation as haulage on SQLite and PostgreSQL 16.2.
+- Migrated a9 registrations on both databases. Verified database backups,
+  retained fleet data, installed version, patch history, PostgreSQL reporting
+  object ownership, workspace defaults and Update Centre recognition.
+- Repeated the migration to verify completed registrations were skipped.
+- Migrated a Velora platform company on SQLite and verified a separate company
+  without Haulage was left outside the migration.
+- Ran operational and role regression checks and regenerated the nine-master
+  Excel migration kit with the haulage identifier.
+- Target-server restart and live deployment were outside these checks.
+
+Haulage 0.1.0a11 - uplift checks (Velora 1.20.0rc7 framework, VeloraERP 2.106.33)
+- tests/smoke.py: all checks passed.
+- tests/access.py: role catalogue and server-side denial checks passed.
+- tests/chart_pack.py: passed.
+- Chart pack "haulage" listed by Migration Centre; with standard parents 7500 and 8300 removed from the company chart, the plan rebuilds both (repaired) and reports no blocked or conflicting rows.
+- Wheel contents checked: presets, chart pack and DocType JSON are packaged.
+- Not run here: PostgreSQL acceptance scripts (http_acceptance, concurrency, migration_acceptance).
